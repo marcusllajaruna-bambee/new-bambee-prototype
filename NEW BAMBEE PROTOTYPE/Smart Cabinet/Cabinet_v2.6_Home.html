@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Cabinet™ · Master + Compliance + Certification · v2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+@property --aurora-angle{syntax:'<angle>';inherits:false;initial-value:0deg;}
+
+:root{
+  --sans:'DM Sans',-apple-system,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+  --mono:'DM Mono',ui-monospace,monospace;
+
+  --bg:#E8E5E0;
+  --paper:#F0EDE7;
+  --paper-2:#F6F4F0;
+  --paper-3:#EAE5DD;
+  --warm-white:#FAFAF7;
+  --border:#E2DDD7;
+  --border-2:#D6D0C8;
+
+  /* CABINET · SANDSTONE */
+  --sand-1:#1A1612;
+  --sand-2:#2D2620;
+  --sand-3:#453A30;
+  --sand-4:#5F5247;
+  --sand-5:#857668;
+  --sand-6:#AB9D8E;
+  --sand-7:#CFC3B5;
+  --sand-8:#E8DFD2;
+  --sand-glisten:#EBDFCD;
+
+  /* The four orbiting faculties */
+  --slate-2:#0D1B2A;     --slate-3:#1F2E3F;
+  --sky-6:#8EB7D4;       --sky-glisten:#C9DDEA;
+  --sage-2:#1B2E29;      --sage-3:#2C453D;
+  --mint-5:#5DA888;      --mint-6:#8DCDA5;      --mint-glisten:#CAE7D6;
+  --cream-2:#38281A;     --cream-3:#553E2C;     --cream-4:#735D48;
+  --honey-5:#D49A48;     --honey-6:#EBC07D;     --honey-glisten:#F8E5C2;
+  --plum-3:#261540;
+  --lavender-5:#A076CE;  --lavender-6:#C9A8E1;  --lavender-glisten:#E8D5F3;
+
+  --t1:#0D1B2A;
+  --t2:#3D4F60;
+  --t3:#8A9AAB;
+  --t4:#B5BCC4;
+
+  --r-sm:6px;
+  --r-md:10px;
+  --r-xl:14px;
+  --r-2xl:18px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--bg);scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:.94rem;
+  line-height:1.6;
+  color:var(--t1);
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:-.005em;
+}
+em{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--sand-3);letter-spacing:-.012em;}
+code{font-family:var(--mono);font-size:.84em;background:var(--paper-2);border:1px solid var(--border);padding:1px 6px;border-radius:3px;color:var(--sand-3);font-weight:500;}
+
+/* ═════════════════════════════════════════════════
+   GLOBAL CHROME · per Bambee Chrome Geometry Spec v1
+   container + gutters · heartbeat · sticky · z-stack
+   ═════════════════════════════════════════════════ */
+
+@property --angle{syntax:'<angle>';initial-value:0deg;inherits:false;}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1);}
+  5%{transform:scale(1.025);}
+  10%{transform:scale(1);}
+  15%{transform:scale(1.015);}
+  20%{transform:scale(1);}
+}
+@keyframes chrome-shimmer{
+  0%{transform:translateX(-120%);}
+  100%{transform:translateX(120%);}
+}
+@keyframes rotate-border{to{--angle:360deg;}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.85);}}
+
+/* §7 · Token namespace · all chrome custom properties */
+:root{
+  /* Color · slate-2 ground · paper mark (matches assembly_v21 chrome) */
+  --chrome-ground:#0D1B2A;
+  --chrome-mark:#F0EDE7;
+  --chrome-fn:rgba(255,255,255,.32);
+  --chrome-hairline:rgba(255,255,255,.05);
+  /* Geometry */
+  --chrome-h-mob:44px;
+  --chrome-h-d:52px;
+  --chrome-max-w:1320px;
+  --gutter-d:28px;
+  --gutter-t:22px;
+  --gutter-m:16px;
+  /* Pill geometry */
+  --strip-pv:12px;
+  --pill-gap:10px;
+  --pill-r-out:22px;
+  --pill-r-in:20px;
+  --aurora-w:2px;
+  --aurora-halo:-4px;
+  --aurora-blur:10px;
+  --pill-inactive:.44;
+  --mode-dot:4px;
+  /* Animation */
+  --chrome-heartbeat:3.2s ease-in-out infinite;
+  --chrome-shimmer:5s linear infinite;
+  --chrome-pulse:2.4s ease-in-out infinite;
+  /* Z-stack */
+  --z-bg:0;
+  --z-card:10;
+  --z-strip:50;
+  --z-chrome:100;
+  --z-modal:1000;
+  /* Sticky shadow */
+  --sh-inner:inset 0 -10px 14px -8px rgba(15,8,32,.5);
+  --sh-outer:0 4px 12px rgba(15,8,32,.18);
+  --sh-trans:box-shadow 200ms ease;
+}
+
+/* §1 · Container · full-bleed band with centered content max 1320px */
+.chrome{
+  width:100%;
+  position:sticky;
+  top:0;
+  z-index:var(--z-chrome);
+  background:var(--chrome-ground);
+  transition:var(--sh-trans);
+}
+.chrome::after{
+  content:'';
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:1px;
+  background:var(--chrome-hairline);
+}
+.chrome.scrolled{
+  box-shadow:var(--sh-inner),var(--sh-outer);
+}
+.chrome-in{
+  width:100%;
+  max-width:var(--chrome-max-w);
+  margin:0 auto;
+  padding:0 var(--gutter-d);
+  height:var(--chrome-h-d);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* §3 · Lockup */
+.c-left{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.c-bee{width:28px;height:28px;display:flex;align-items:center;justify-content:center;position:relative;}
+.c-bee svg{
+  width:22px;height:22px;
+  display:block;
+  animation:heartbeat var(--chrome-heartbeat);
+  transform-origin:center;
+  position:relative;
+  z-index:1;
+}
+/* Hex sheen + shimmer overlays · sit on top of the SVG hex */
+.c-bee::before,
+.c-bee::after{
+  content:'';
+  position:absolute;
+  width:22px;height:22px;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  clip-path:polygon(50% 7%,90% 30%,90% 70%,50% 93%,10% 70%,10% 30%);
+  pointer-events:none;
+  z-index:2;
+}
+.c-bee::before{
+  background:linear-gradient(115deg,transparent 38%,rgba(196,160,240,.18) 50%,transparent 62%);
+}
+.c-bee::after{
+  overflow:hidden;
+  background:linear-gradient(110deg,transparent 42%,rgba(196,160,240,.32) 50%,transparent 58%);
+  background-size:200% 100%;
+  animation:chrome-shimmer var(--chrome-shimmer);
+}
+.c-mark{
+  font-family:var(--sans);
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:-.045em;
+  line-height:1;
+  color:var(--chrome-mark);     /* p600 per geometry spec */
+}
+
+/* §3 · Function cluster */
+.c-right{display:flex;align-items:center;gap:14px;}
+.c-coverage{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:.46rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 9px;border-radius:20px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  color:var(--chrome-fn);
+}
+.c-coverage-dot{width:5px;height:5px;border-radius:50%;background:#6ECFA0;animation:pulse var(--chrome-pulse);}
+.c-company{font-family:var(--mono);font-size:.46rem;letter-spacing:.08em;color:rgba(255,255,255,.28);}
+.c-av{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,#261540,#4A2E72);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.55rem;font-weight:700;color:#fff;
+  font-family:var(--sans);
+}
+
+/* §2 · Faculty tab strip · sticky alongside chrome */
+.tab-strip{
+  background:var(--bg);
+  border-bottom:1px solid rgba(13,27,42,.06);
+  position:sticky;
+  top:var(--chrome-h-d);
+  z-index:var(--z-strip);
+}
+.tab-strip-in{
+  width:100%;
+  max-width:var(--chrome-max-w);
+  margin:0 auto;
+  padding:var(--strip-pv) var(--gutter-d);
+  display:flex;
+  gap:var(--pill-gap);
+}
+.tab{
+  flex:1;
+  position:relative;
+  border-radius:var(--pill-r-out);
+  padding:var(--aurora-w);
+  isolation:isolate;
+  cursor:pointer;
+  transition:opacity .3s cubic-bezier(.4,0,.2,1);
+  text-decoration:none;
+  color:inherit;
+  display:block;
+  -webkit-tap-highlight-color:transparent;
+}
+.tab:focus,.tab:focus-visible,.tab:active{outline:none;}
+.tab:not(.active){opacity:var(--pill-inactive);}
+.tab:not(.active):hover{opacity:.72;}
+.tab.active::before, .tab.active::after{
+  content:'';position:absolute;border-radius:inherit;
+  background:conic-gradient(from var(--angle),#261540,#4A2E72,#5B4FCF 45%,#3DBDB4 55%,#4A2E72 65%,#261540);
+  animation:rotate-border 8s linear infinite;
+}
+.tab.active::before{
+  inset:0;padding:var(--aurora-w);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:.6;
+}
+.tab.active::after{inset:var(--aurora-halo);border-radius:26px;filter:blur(var(--aurora-blur));opacity:.22;z-index:-1;}
+.tab-inner{
+  background:#fff;
+  background-image:linear-gradient(160deg,rgba(255,255,255,1) 0%,rgba(255,255,255,.97) 30%,rgba(240,232,255,.96) 100%);
+  border-radius:var(--pill-r-in);padding:12px 18px 13px;position:relative;overflow:hidden;
+}
+.tab-inner::before{
+  content:'';position:absolute;top:0;left:12px;right:12px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 30%,rgba(255,255,255,.9) 70%,transparent);
+  z-index:10;pointer-events:none;
+}
+.tab:not(.active) .tab-inner{background:rgba(255,255,255,.5);background-image:none;}
+.tab-name{font-family:var(--serif);font-size:1rem;font-weight:500;letter-spacing:-.02em;color:var(--t1);line-height:1.1;}
+.tab-name sup{font-size:.5em;font-weight:500;vertical-align:super;}
+.tab:not(.active) .tab-name{color:var(--t3);}
+.tab-mode{
+  font-family:var(--mono);font-size:.5rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--t3);
+  margin-top:6px;display:flex;align-items:center;gap:6px;
+}
+.tab.active .tab-mode{color:rgba(13,27,42,.42);}
+.t-dot{width:var(--mode-dot);height:var(--mode-dot);border-radius:50%;background:#9B6DD4;opacity:0;}
+.tab.active .t-dot{opacity:1;animation:pulse var(--chrome-pulse);}
+
+/* §4 · Breakpoints
+   Tier 01 · mobile  < 480px   — 44px height, 16px gutter, company hidden, status compressed
+   Tier 02 · tablet  480-768px — 52px height, 22px gutter, company hidden
+   Tier 03 · desktop 768-1280px — default reference
+   Tier 04 · wide    > 1280px  — capped at 1320px (handled by max-w on chrome-in)
+*/
+@media (max-width:768px){
+  .chrome-in{padding:0 var(--gutter-t);}
+  .tab-strip-in{padding:var(--strip-pv) var(--gutter-t);}
+  .c-company{display:none;}
+}
+@media (max-width:480px){
+  .chrome-in{padding:0 var(--gutter-m);height:var(--chrome-h-mob);}
+  .tab-strip{top:var(--chrome-h-mob);}
+  .tab-strip-in{padding:var(--strip-pv) var(--gutter-m);}
+  .c-av{width:22px;height:22px;font-size:.5rem;}
+  .c-coverage{font-size:.42rem;padding:3px 8px;}
+}
+
+/* Cabinet spine · same pill grammar as faculty strip · sandstone variant
+   The faculty strip pulses; the spine rests. Sibling at different registers. */
+.cabinet-spine{
+  background:var(--bg);
+  border-bottom:1px solid rgba(13,27,42,.06);
+  padding:10px var(--gutter-d);
+  display:flex;
+  gap:8px;
+  align-items:stretch;
+  max-width:var(--chrome-max-w);
+  margin:0 auto;
+}
+@media (max-width:768px){.cabinet-spine{padding:10px var(--gutter-t);}}
+@media (max-width:480px){.cabinet-spine{padding:10px var(--gutter-m);}}
+.st{
+  flex:0 0 auto;
+  position:relative;
+  border-radius:18px;
+  padding:2px;
+  isolation:isolate;
+  cursor:pointer;
+  transition:opacity .25s cubic-bezier(.4,0,.2,1);
+  opacity:.5;
+}
+.st:not(.active):hover{opacity:.78;}
+.st.spine-mark{
+  flex:0 0 auto;
+  opacity:1;
+  cursor:default;
+  margin-right:6px;
+  padding:0;
+  border-radius:0;
+}
+.st-inner{
+  background:var(--paper);
+  background-image:linear-gradient(160deg,rgba(255,255,255,.9) 0%,rgba(248,245,238,.9) 60%,rgba(232,223,210,.85) 100%);
+  border-radius:16px;
+  padding:9px 16px 10px;
+  position:relative;
+  overflow:hidden;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.st:not(.active) .st-inner{
+  background:rgba(255,255,255,.4);
+  background-image:none;
+}
+.st-name{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:400;
+  font-size:.86rem;
+  letter-spacing:-.014em;
+  color:var(--t1);
+  line-height:1.1;
+}
+.st-name sup{
+  font-size:.55em;
+  vertical-align:super;
+  font-weight:500;
+  font-style:normal;
+}
+.st:not(.active) .st-name{color:var(--t3);font-style:normal;font-family:var(--sans);font-weight:500;}
+.st-mode{
+  font-family:var(--mono);
+  font-size:.44rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--t3);
+  font-weight:500;
+  margin-top:4px;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.st.active .st-mode{color:rgba(69,58,48,.55);}
+
+/* Active state · still sandstone treatment · NO aurora ring */
+.st.active{
+  opacity:1;
+  border:1.5px solid var(--sand-4);
+  padding:0;
+}
+.st.active .st-inner{
+  background:#fff;
+  background-image:linear-gradient(160deg,rgba(255,255,255,1) 0%,rgba(248,245,238,.98) 50%,rgba(235,223,205,.94) 100%);
+  border-radius:16px;
+}
+.st.active .st-name{color:var(--sand-3);}
+.st-dot{width:4px;height:4px;border-radius:50%;background:var(--sand-3);opacity:0;}
+.st.active .st-dot{opacity:1;}
+
+/* Spine mark · the leftmost cabinet identifier · still */
+.st.spine-mark .st-inner{
+  background:transparent;
+  background-image:none;
+  padding:0;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:10px;
+}
+.spine-mark-hex{
+  width:26px;
+  height:26px;
+  background:var(--sand-3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  clip-path:polygon(50% 4%,92% 28%,92% 72%,50% 96%,8% 72%,8% 28%);
+  flex-shrink:0;
+}
+.spine-mark-hex svg{width:55%;height:55%;color:var(--sand-7);}
+.spine-mark-name{
+  font-family:var(--sans);
+  font-weight:800;
+  font-size:.84rem;
+  letter-spacing:-.018em;
+  color:var(--sand-3);
+  line-height:1;
+  white-space:nowrap;
+}
+.spine-mark-name sup{
+  font-size:.5em;
+  vertical-align:super;
+  font-weight:500;
+}
+.spine-divider{
+  width:1px;
+  background:var(--border-2);
+  margin:6px 6px 6px 8px;
+  flex-shrink:0;
+}
+
+/* ═════════════════════════════════════════════════
+   PAGE FRAME · panes + transitions
+   ═════════════════════════════════════════════════ */
+
+.page{max-width:var(--chrome-max-w);margin:0 auto;padding:0 var(--gutter-d) 96px;}
+@media (max-width:768px){.page{padding:0 var(--gutter-t) 96px;}}
+@media (max-width:480px){.page{padding:0 var(--gutter-m) 64px;}}
+.pane{display:none;animation:pane-in .36s cubic-bezier(.16,1,.3,1);}
+.pane.active{display:block;}
+@keyframes pane-in{
+  from{opacity:0;transform:translateY(12px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ═════════════════════════════════════════════════
+   §00 · MASTER · Cabinet anchor
+   ═════════════════════════════════════════════════ */
+
+.master-hero{
+  padding:96px 0 56px;
+  border-bottom:1px solid var(--border-2);
+}
+.master-anchor-row{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:36px;
+  align-items:center;
+  margin-bottom:36px;
+}
+.master-hex{
+  width:96px;
+  height:96px;
+  background:var(--sand-3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  clip-path:polygon(50% 4%,92% 28%,92% 72%,50% 96%,8% 72%,8% 28%);
+  flex-shrink:0;
+}
+.master-hex svg{width:42%;height:42%;color:var(--sand-7);}
+
+.master-eye{
+  font-family:var(--mono);
+  font-size:.6rem;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--sand-3);
+  font-weight:500;
+  margin-bottom:10px;
+}
+.master-name{
+  font-family:var(--sans);
+  font-weight:900;
+  font-size:3.2rem;
+  letter-spacing:-.04em;
+  line-height:.95;
+  color:var(--t1);
+  margin-bottom:8px;
+}
+.master-name sup{font-size:.36em;font-weight:500;vertical-align:super;}
+.master-faculty{
+  font-family:var(--mono);
+  font-size:.58rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--t3);
+  font-weight:500;
+}
+
+.master-tagline{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:300;
+  font-size:1.7rem;
+  letter-spacing:-.022em;
+  line-height:1.4;
+  color:var(--t1);
+  max-width:780px;
+  margin-bottom:18px;
+}
+.master-tagline b{font-style:normal;font-weight:500;color:var(--sand-3);}
+
+.master-prose{
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:1rem;
+  color:var(--t2);
+  max-width:680px;
+  line-height:1.7;
+}
+.master-prose b{color:var(--t1);font-weight:600;}
+
+/* The five surfaces as ordered entry points */
+.surface-list{
+  margin-top:48px;
+  background:var(--paper-2);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+}
+.surface-list-eye{
+  padding:18px 24px;
+  background:var(--sand-3);
+  color:var(--sand-7);
+  font-family:var(--mono);
+  font-size:.5rem;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  font-weight:500;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.surface-list-eye span:last-child{color:rgba(232,223,210,.5);}
+
+.surface-row{
+  display:grid;
+  grid-template-columns:auto 1fr auto auto;
+  gap:24px;
+  align-items:center;
+  padding:22px 24px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:background .15s;
+}
+.surface-row:last-child{border-bottom:none;}
+.surface-row:hover{background:var(--paper-3);}
+.surface-num{
+  font-family:var(--mono);
+  font-size:.7rem;
+  color:var(--sand-4);
+  font-weight:500;
+  letter-spacing:.18em;
+  width:24px;
+}
+.surface-info{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:4px;
+}
+.surface-name{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:1.1rem;
+  letter-spacing:-.018em;
+  color:var(--t1);
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+}
+.surface-verb{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:300;
+  font-size:.94rem;
+  color:var(--sand-3);
+  letter-spacing:-.012em;
+}
+.surface-meta{
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:.84rem;
+  color:var(--t2);
+  line-height:1.4;
+  max-width:480px;
+}
+.surface-stat{
+  font-family:var(--mono);
+  font-size:.5rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--t3);
+  font-weight:500;
+  text-align:right;
+}
+.surface-stat b{
+  display:block;
+  color:var(--t1);
+  font-weight:500;
+  font-size:1.2rem;
+  letter-spacing:-.02em;
+  text-transform:none;
+  font-family:var(--sans);
+  margin-bottom:2px;
+  line-height:1;
+}
+.surface-arrow{
+  font-family:var(--sans);
+  font-size:1.1rem;
+  color:var(--t3);
+}
+.surface-row:hover .surface-arrow{color:var(--sand-3);}
+
+/* The five categories panel · current contents */
+.category-panel{
+  margin-top:36px;
+  background:var(--paper-2);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  padding:32px;
+}
+.cat-panel-eye{
+  font-family:var(--mono);
+  font-size:.5rem;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--t3);
+  font-weight:500;
+  margin-bottom:18px;
+}
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+}
+.cat-tile{
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:var(--r-md);
+  padding:18px 14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-height:170px;
+}
+.cat-tile-glyph svg{width:32px;height:32px;color:var(--sand-3);display:block;}
+.cat-tile-name{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:.86rem;
+  letter-spacing:-.014em;
+  color:var(--t1);
+}
+.cat-tile-count{
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:1.4rem;
+  color:var(--sand-3);
+  letter-spacing:-.022em;
+  margin-top:auto;
+  line-height:1;
+}
+.cat-tile-meta{
+  font-family:var(--mono);
+  font-size:.46rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--t3);
+  font-weight:500;
+}
+
+.parallel-row{
+  margin-top:14px;
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-left:3px solid var(--sand-4);
+  border-radius:var(--r-md);
+  padding:18px 22px;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:18px;
+  align-items:center;
+}
+.parallel-glyph svg{width:24px;height:24px;color:var(--sand-3);display:block;}
+.parallel-info .parallel-name{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:.92rem;
+  color:var(--t1);
+  letter-spacing:-.012em;
+  margin-bottom:2px;
+}
+.parallel-info .parallel-meta{
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:.78rem;
+  color:var(--t2);
+}
+.parallel-count{
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:1.2rem;
+  color:var(--sand-3);
+  letter-spacing:-.018em;
+}
+
+/* ═════════════════════════════════════════════════
+   §01 · SMART COMPLIANCE · the surfacing dashboard
+   ═════════════════════════════════════════════════ */
+
+.surface-hero{
+  padding:64px 0 36px;
+  border-bottom:1px solid var(--border-2);
+  margin-bottom:48px;
+}
+.surface-hero-eye{
+  font-family:var(--mono);
+  font-size:.58rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--sand-3);
+  font-weight:500;
+  margin-bottom:14px;
+}
+.surface-hero-name{
+  font-family:var(--sans);
+  font-weight:800;
+  font-size:2.6rem;
+  letter-spacing:-.034em;
+  line-height:1.05;
+  color:var(--t1);
+  margin-bottom:8px;
+}
+.surface-hero-name em{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:300;
+  color:var(--sand-3);
+  letter-spacing:-.026em;
+}
+.surface-hero-deck{
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:1rem;
+  color:var(--t2);
+  max-width:680px;
+  line-height:1.7;
+  margin-top:14px;
+}
+.surface-hero-deck b{color:var(--t1);font-weight:600;}
+
+/* Section block */
+.sec{margin-bottom:56px;}
+.sec-head{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:18px;
+  align-items:baseline;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:24px;
+}
+.sec-eye{font-family:var(--mono);font-size:.54rem;letter-spacing:.26em;text-transform:uppercase;color:var(--sand-3);font-weight:500;}
+.sec-title{font-family:var(--sans);font-weight:700;font-size:1.2rem;letter-spacing:-.02em;color:var(--t1);}
+.sec-tag{font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:var(--t3);font-weight:500;}
+
+/* Compliance items grouped by category */
+.cat-group{
+  margin-bottom:36px;
+  background:var(--paper-2);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+}
+.cat-group-head{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:14px;
+  align-items:center;
+  padding:16px 22px;
+  border-bottom:1px solid var(--border);
+  background:var(--paper-3);
+}
+.cat-group-glyph svg{width:22px;height:22px;color:var(--sand-3);display:block;}
+.cat-group-name{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:.96rem;
+  letter-spacing:-.014em;
+  color:var(--t1);
+}
+.cat-group-count{
+  font-family:var(--mono);
+  font-size:.5rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--t3);
+  font-weight:500;
+}
+
+/* Cabinet item · row form */
+.cab-item{
+  display:grid;
+  grid-template-columns:auto 1fr auto auto;
+  gap:18px;
+  align-items:center;
+  padding:14px 22px;
+  border-bottom:1px solid var(--border);
+  background:var(--paper);
+  cursor:pointer;
+  transition:background .15s;
+}
+.cab-item:last-child{border-bottom:none;}
+.cab-item:hover{background:var(--paper-2);}
+
+.cab-state{
+  font-family:var(--mono);
+  font-size:.46rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-weight:500;
+  padding:5px 9px;
+  border-radius:var(--r-sm);
+  white-space:nowrap;
+}
+.cab-state.handbook{background:var(--paper-3);color:var(--sand-4);border:1px solid var(--sand-7);}
+.cab-state.records{background:var(--paper-3);color:var(--sand-4);border:1px solid var(--sand-7);}
+.cab-state.resolution{background:var(--cream-2);color:var(--honey-6);border:1px solid var(--cream-3);}
+.cab-state.resolution-deep{background:var(--sage-3);color:var(--mint-6);border:1px solid var(--sage-2);}
+.cab-state.certified{background:var(--sage-3);color:var(--mint-glisten);border:1px solid var(--sage-2);}
+
+.cab-info{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+.cab-title{
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:.92rem;
+  letter-spacing:-.014em;
+  color:var(--t1);
+  line-height:1.3;
+}
+.cab-meta{
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:.78rem;
+  color:var(--t2);
+  line-height:1.4;
+}
+.cab-watch{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.cab-watch-hex{
+  position:relative;
+  width:22px;
+  height:22px;
+}
+.cab-watch-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  padding:1.2px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask-composite:exclude;
+  animation:aurora-spin 11s linear infinite;
+  opacity:.85;
+}
+@keyframes aurora-spin{ to{ --aurora-angle:360deg; } }
+.cab-watch-mark{
+  position:absolute;
+  inset:3.5px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  clip-path:polygon(50% 4%,92% 28%,92% 72%,50% 96%,8% 72%,8% 28%);
+  z-index:1;
+}
+.cab-watch-mark svg{width:60%;height:60%;}
+
+.cab-watch-hex.cov .cab-watch-ring{background:conic-gradient(from var(--aurora-angle), var(--slate-2), var(--sky-6), var(--sky-glisten), var(--sky-6), var(--slate-2));}
+.cab-watch-hex.cov .cab-watch-mark{background:var(--slate-3);}
+.cab-watch-hex.cov .cab-watch-mark svg{color:var(--sky-6);}
+.cab-watch-hex.asm .cab-watch-ring{background:conic-gradient(from var(--aurora-angle), var(--sage-2), var(--mint-5), var(--mint-glisten), var(--mint-5), var(--sage-2));}
+.cab-watch-hex.asm .cab-watch-mark{background:var(--sage-3);}
+.cab-watch-hex.asm .cab-watch-mark svg{color:var(--mint-6);}
+.cab-watch-hex.won .cab-watch-ring{background:conic-gradient(from var(--aurora-angle), var(--cream-2), var(--honey-5), var(--honey-glisten), var(--honey-5), var(--cream-2));}
+.cab-watch-hex.won .cab-watch-mark{background:var(--cream-3);}
+.cab-watch-hex.won .cab-watch-mark svg{color:var(--honey-6);}
+.cab-watch-hex.pon .cab-watch-ring{
+  background:conic-gradient(from var(--aurora-angle), var(--plum-3), var(--lavender-5), var(--lavender-glisten), var(--lavender-5), var(--plum-3));
+  animation:aurora-spin 7s linear infinite;
+}
+.cab-watch-hex.pon .cab-watch-mark{background:var(--plum-3);}
+.cab-watch-hex.pon .cab-watch-mark svg{color:var(--lavender-6);}
+
+.cab-arrow{
+  font-family:var(--sans);
+  color:var(--t3);
+  font-size:1rem;
+}
+.cab-item:hover .cab-arrow{color:var(--sand-3);}
+
+/* ═════════════════════════════════════════════════
+   §02 · SMART CERTIFICATION · the proof state
+   ═════════════════════════════════════════════════ */
+
+.cert-cycle-strip{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-bottom:48px;
+}
+.cycle{
+  background:var(--paper-2);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  padding:22px 22px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.cycle.current{border-color:var(--sand-4);background:var(--paper);}
+.cycle-eye{
+  font-family:var(--mono);
+  font-size:.5rem;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--t3);
+  font-weight:500;
+}
+.cycle.current .cycle-eye{color:var(--sand-3);}
+.cycle-title{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:1.1rem;
+  letter-spacing:-.018em;
+  color:var(--t1);
+}
+.cycle-stat{
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:.84rem;
+  color:var(--sand-3);
+  margin-top:auto;
+}
+.cycle-stat .all{color:var(--sand-3);}
+.cycle-meta{
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:.74rem;
+  color:var(--t2);
+  line-height:1.4;
+}
+
+/* Cert table — single tall section, items grouped by category */
+.cert-table{
+  background:var(--paper-2);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  margin-bottom:36px;
+}
+.cert-table-head{
+  display:grid;
+  grid-template-columns:auto 1fr auto auto auto;
+  gap:18px;
+  align-items:center;
+  padding:14px 24px;
+  background:var(--sand-3);
+  color:var(--sand-7);
+}
+.cert-table-head > div{
+  font-family:var(--mono);
+  font-size:.5rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-weight:500;
+}
+
+.cert-row{
+  display:grid;
+  grid-template-columns:auto 1fr auto auto auto;
+  gap:18px;
+  align-items:center;
+  padding:14px 24px;
+  border-bottom:1px solid var(--border);
+  background:var(--paper);
+}
+.cert-row:last-child{border-bottom:none;}
+
+.cert-glyph svg{width:22px;height:22px;color:var(--sand-3);display:block;}
+.cert-info{display:flex;flex-direction:column;gap:2px;}
+.cert-title{
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:.9rem;
+  letter-spacing:-.012em;
+  color:var(--t1);
+}
+.cert-meta{
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:.76rem;
+  color:var(--t2);
+}
+.cert-stamp{
+  font-family:var(--mono);
+  font-size:.5rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--t3);
+  font-weight:500;
+  text-align:right;
+  white-space:nowrap;
+}
+.cert-stamp b{
+  display:block;
+  color:var(--t1);
+  font-weight:500;
+  font-size:.78rem;
+  letter-spacing:-.005em;
+  text-transform:none;
+  font-family:var(--sans);
+  margin-bottom:1px;
+}
+.cert-by{
+  font-family:var(--mono);
+  font-size:.48rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--sand-4);
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.cert-stand{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 10px;
+  border-radius:var(--r-sm);
+  background:var(--sage-3);
+  color:var(--mint-glisten);
+  border:1px solid var(--sage-2);
+  font-family:var(--mono);
+  font-size:.46rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+.cert-stand::before{
+  content:'';
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--mint-6);
+}
+
+@media (max-width:880px){
+  .surface-row{grid-template-columns:auto 1fr auto;}
+  .surface-stat{display:none;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .cert-cycle-strip{grid-template-columns:repeat(2,1fr);}
+  .cert-row,.cert-table-head{grid-template-columns:auto 1fr auto;}
+  .cert-row > .cert-by,.cert-row > .cert-stand,.cert-table-head > div:nth-child(4),.cert-table-head > div:nth-child(5){display:none;}
+}
+
+/* ═════════════════════════════════════════════════
+   §03 · SMART HANDBOOK
+   ═════════════════════════════════════════════════ */
+.hb-toc{
+  background:var(--paper-2);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  padding:24px 28px;
+  margin-bottom:48px;
+}
+.hb-toc-eye{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--t3);font-weight:500;margin-bottom:18px;
+}
+.hb-toc-list{display:grid;grid-template-columns:1fr;gap:0;}
+.hb-toc-row{
+  display:grid;
+  grid-template-columns:36px 28px 1fr auto;
+  gap:18px;align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:background .15s;
+}
+.hb-toc-row:last-child{border-bottom:none;}
+.hb-toc-row:hover{background:var(--paper-3);margin:0 -16px;padding:14px 16px;border-radius:var(--r-sm);}
+.hb-toc-num{
+  font-family:var(--mono);font-size:.7rem;color:var(--sand-4);
+  font-weight:500;letter-spacing:.18em;
+}
+.hb-toc-glyph svg{width:22px;height:22px;color:var(--sand-3);display:block;}
+.hb-toc-name{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:1.05rem;color:var(--t1);letter-spacing:-.014em;
+}
+.hb-toc-count{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--t3);font-weight:500;
+}
+.hb-chapter{margin-bottom:64px;scroll-margin-top:140px;}
+.hb-chapter-head{
+  display:grid;grid-template-columns:auto auto 1fr auto;
+  gap:18px;align-items:baseline;
+  padding-bottom:18px;border-bottom:2px solid var(--sand-3);
+  margin-bottom:24px;
+}
+.hb-chapter-num{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--sand-3);font-weight:500;
+  align-self:center;
+}
+.hb-chapter-glyph svg{width:28px;height:28px;color:var(--sand-3);display:block;}
+.hb-chapter-name{
+  font-family:var(--sans);font-weight:800;font-size:1.6rem;
+  letter-spacing:-.024em;color:var(--t1);line-height:1.1;
+}
+.hb-chapter-name em{
+  font-family:var(--serif);font-style:italic;font-weight:300;
+  color:var(--sand-3);letter-spacing:-.018em;
+}
+.hb-chapter-tag{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--t3);font-weight:500;
+  align-self:center;
+}
+.hb-entry{
+  display:grid;
+  grid-template-columns:80px 1fr auto;
+  gap:24px;
+  padding:24px 0;
+  border-bottom:1px solid var(--border);
+}
+.hb-entry:last-child{border-bottom:none;}
+.hb-entry-num{
+  font-family:var(--mono);font-size:.6rem;color:var(--sand-4);
+  font-weight:500;letter-spacing:.18em;
+  padding-top:6px;
+}
+.hb-entry-title{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:1.25rem;letter-spacing:-.018em;color:var(--t1);
+  line-height:1.3;margin-bottom:10px;
+}
+.hb-flag{
+  font-family:var(--mono);font-style:normal;
+  font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--cream-3);background:var(--honey-glisten);
+  padding:3px 8px;border-radius:var(--r-sm);
+  font-weight:500;margin-left:10px;vertical-align:middle;
+}
+.hb-entry-prose{
+  font-family:var(--sans);font-weight:400;font-size:.92rem;
+  color:var(--t2);line-height:1.65;
+  max-width:580px;margin-bottom:14px;
+}
+.hb-entry-foot{
+  display:flex;gap:14px;flex-wrap:wrap;
+}
+.hb-stamp{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--sand-4);font-weight:500;
+}
+.hb-watch{
+  display:flex;flex-direction:column;gap:6px;
+  align-items:flex-end;
+}
+
+/* ═════════════════════════════════════════════════
+   §04 · SMART RECORDS
+   ═════════════════════════════════════════════════ */
+.rec-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin-bottom:36px;
+}
+.rec-stat{
+  background:var(--paper-2);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:18px 20px;
+}
+.rec-stat-label{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--t3);font-weight:500;
+  margin-bottom:10px;
+}
+.rec-stat-value{
+  font-family:var(--sans);font-weight:700;font-size:1.6rem;
+  color:var(--sand-3);letter-spacing:-.024em;line-height:1;
+  margin-bottom:6px;
+}
+.rec-stat-meta{
+  font-family:var(--sans);font-weight:400;font-size:.74rem;
+  color:var(--t2);line-height:1.4;
+}
+.rec-ledger{
+  background:var(--paper-2);border:1px solid var(--border);
+  border-radius:var(--r-xl);overflow:hidden;
+}
+.rec-ledger-head{
+  display:grid;
+  grid-template-columns:90px 140px 1fr 130px;
+  gap:16px;align-items:center;
+  padding:14px 24px;
+  background:var(--sand-3);color:var(--sand-7);
+}
+.rec-ledger-head > div{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:500;
+}
+.rec-row{
+  display:grid;
+  grid-template-columns:90px 140px 1fr 130px;
+  gap:16px;align-items:center;
+  padding:12px 24px;
+  border-bottom:1px solid var(--border);
+  background:var(--paper);
+}
+.rec-row:last-child{border-bottom:none;}
+.rec-row:nth-child(even){background:var(--paper-2);}
+.rec-when{
+  font-family:var(--mono);font-size:.74rem;color:var(--t1);
+  font-weight:500;letter-spacing:.04em;
+}
+.rec-when-time{color:var(--t3);font-weight:400;}
+.rec-who{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--sans);font-weight:500;font-size:.84rem;
+  color:var(--t1);
+}
+.rec-avatar{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--sand-7);
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.04em;
+  color:var(--sand-2);font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+.rec-what{
+  display:flex;flex-direction:column;gap:4px;
+  min-width:0;
+}
+.rec-action{
+  font-family:var(--sans);font-weight:400;font-size:.86rem;
+  color:var(--t2);line-height:1.4;
+}
+.rec-action b{color:var(--t1);font-weight:600;}
+.rec-cat-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:.46rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--sand-4);font-weight:500;
+}
+.rec-cat-tag svg{width:12px;height:12px;color:var(--sand-3);display:block;}
+.rec-type{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:500;
+  padding:5px 9px;border-radius:var(--r-sm);
+  text-align:center;
+  white-space:nowrap;
+}
+.rec-type.ack{background:var(--paper-3);color:var(--sand-4);border:1px solid var(--sand-7);}
+.rec-type.log{background:var(--paper-3);color:var(--sand-4);border:1px solid var(--sand-7);}
+.rec-type.doc{background:var(--paper-3);color:var(--sand-4);border:1px solid var(--sand-7);}
+
+/* ═════════════════════════════════════════════════
+   §05 · SMART RESOLUTION
+   ═════════════════════════════════════════════════ */
+.lc-key{
+  background:var(--paper-2);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:24px 28px;
+  margin-bottom:36px;
+}
+.lc-key-eye{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--t3);font-weight:500;
+  margin-bottom:18px;
+}
+.lc-key-stages{
+  display:grid;
+  grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+  gap:14px;align-items:center;
+}
+.lc-stage-key{
+  display:flex;flex-direction:column;gap:4px;
+  text-align:center;
+}
+.lc-stage-num{
+  font-family:var(--mono);font-size:.6rem;color:var(--sand-4);
+  font-weight:500;letter-spacing:.18em;
+}
+.lc-stage-name{
+  font-family:var(--sans);font-weight:700;font-size:.86rem;
+  color:var(--t1);letter-spacing:-.012em;
+}
+.lc-stage-desc{
+  font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:.84rem;color:var(--t2);letter-spacing:-.005em;
+}
+.lc-arrow{font-family:var(--sans);color:var(--sand-6);font-size:1.1rem;}
+
+.res-stack{display:flex;flex-direction:column;gap:18px;}
+.res-item{
+  background:var(--paper-2);border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  padding:24px 28px;
+  border-left:3px solid var(--sand-6);
+}
+.res-item[data-stage="diagnostic"]{border-left-color:var(--sand-6);}
+.res-item[data-stage="guidance"]{border-left-color:var(--sand-5);}
+.res-item[data-stage="administration"]{border-left-color:var(--sand-4);}
+.res-item[data-stage="execution"]{border-left-color:var(--sand-3);background:var(--paper);}
+.res-item[data-stage="outcome"]{border-left-color:var(--sand-3);background:var(--paper-3);}
+
+.res-item-head{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:center;
+  margin-bottom:14px;
+}
+.res-item-glyph svg{width:22px;height:22px;color:var(--sand-3);display:block;}
+.res-item-cat{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--sand-4);font-weight:500;
+}
+.res-item-stage{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:600;
+  padding:5px 10px;border-radius:var(--r-sm);
+  white-space:nowrap;
+}
+.res-item-stage.stage-01{background:var(--paper-3);color:var(--sand-4);border:1px solid var(--sand-6);}
+.res-item-stage.stage-02{background:var(--paper-3);color:var(--sand-3);border:1px solid var(--sand-5);}
+.res-item-stage.stage-03{background:var(--cream-2);color:var(--honey-6);border:1px solid var(--cream-3);}
+.res-item-stage.stage-04{background:var(--cream-2);color:var(--honey-glisten);border:1px solid var(--cream-3);}
+.res-item-stage.stage-05{background:var(--sage-3);color:var(--mint-glisten);border:1px solid var(--sage-2);}
+
+.res-item-title{
+  font-family:var(--sans);font-weight:700;font-size:1.15rem;
+  letter-spacing:-.018em;color:var(--t1);line-height:1.3;
+  margin-bottom:8px;max-width:680px;
+}
+.res-item-prose{
+  font-family:var(--sans);font-weight:400;font-size:.9rem;
+  color:var(--t2);line-height:1.65;max-width:680px;
+  margin-bottom:18px;
+}
+.res-item-prose em{color:var(--sand-3);}
+
+.res-progress{margin-bottom:18px;}
+.lc-bar{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:0;
+  border:1px solid var(--border);
+  border-radius:var(--r-sm);
+  overflow:hidden;
+}
+.lc-cell{
+  padding:10px 14px;
+  background:var(--paper);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:2px;
+  opacity:.4;
+}
+.lc-cell:last-child{border-right:none;}
+.lc-cell.done{opacity:.65;background:var(--paper-3);}
+.lc-cell.done .lc-cell-name{color:var(--t2);}
+.lc-cell.active{
+  opacity:1;background:var(--sand-3);
+}
+.lc-cell.active .lc-cell-num,
+.lc-cell.active .lc-cell-name{color:var(--sand-7);}
+.lc-cell.active.outcome{background:var(--sage-3);}
+.lc-cell.active.outcome .lc-cell-num,
+.lc-cell.active.outcome .lc-cell-name{color:var(--mint-glisten);}
+.lc-cell-num{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.18em;
+  color:var(--t3);font-weight:500;
+}
+.lc-cell-name{
+  font-family:var(--sans);font-weight:600;font-size:.74rem;
+  color:var(--t1);letter-spacing:-.008em;
+}
+
+.res-item-foot{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:18px;align-items:center;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+}
+.res-item[data-stage="execution"] .res-item-foot,
+.res-item[data-stage="outcome"] .res-item-foot{border-top-color:var(--border-2);}
+.res-foot-meta{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--sand-4);font-weight:500;
+}
+.res-foot-watch{
+  display:flex;gap:6px;align-items:center;
+}
+
+@media (max-width:980px){
+  .rec-strip{grid-template-columns:repeat(2,1fr);}
+  .rec-ledger-head,.rec-row{grid-template-columns:80px 1fr auto;}
+  .rec-ledger-head > div:nth-child(2),
+  .rec-row .rec-who{display:none;}
+  .lc-key-stages{grid-template-columns:repeat(2,1fr);gap:18px;}
+  .lc-arrow{display:none;}
+  .res-item-foot{grid-template-columns:1fr;gap:8px;}
+  .lc-bar{grid-template-columns:1fr;}
+  .lc-cell{border-right:none;border-bottom:1px solid var(--border);}
+  .lc-cell:last-child{border-bottom:none;}
+  .hb-entry{grid-template-columns:60px 1fr;}
+  .hb-watch{grid-column:1 / -1;flex-direction:row;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ CANONICAL CHROME · Option 02+03 hybrid ═══════════════════════ -->
+
+<div class="chrome">
+  <div class="chrome-in">
+    <div class="c-left" onclick="showPane('master')">
+      <div class="c-bee">
+        <svg viewBox="0 0 200 200">
+          <path d="M 100 14 L 180 60 L 180 140 L 100 186 L 20 140 L 20 60 Z" fill="#F0EDE7"/>
+        </svg>
+      </div>
+      <span class="c-mark">bambee</span>
+    </div>
+    <div class="c-right">
+      <div class="c-coverage"><span class="c-coverage-dot"></span>Coverage Active · Free</div>
+      <span class="c-company">Pacific Mechanics</span>
+      <div class="c-av">A</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FACULTY TAB STRIP ═══════════════════════ -->
+
+<div class="tab-strip">
+  <div class="tab-strip-in">
+    <a class="tab" data-tab="coverage" href="../COVERAGE/coverage_v14.html"><div class="tab-inner"><div class="tab-name">Coverage</div><div class="tab-mode"><div class="t-dot"></div>People visibility</div></div></a>
+    <a class="tab" data-tab="assembly" href="../ASSEMBLY/assembly_v21.html"><div class="tab-inner"><div class="tab-name">Assembly</div><div class="tab-mode"><div class="t-dot"></div>Where work gets done</div></div></a>
+    <a class="tab" data-tab="wonder" href="../WONDER/wonder_v11.html"><div class="tab-inner"><div class="tab-name">Wonder<sup>&trade;</sup></div><div class="tab-mode"><div class="t-dot"></div>Real People Performance</div></div></a>
+  </div>
+</div>
+
+<!-- ═══════════════════════ CABINET SUB-SPINE · pill grammar · sandstone variant ═══════════════════════ -->
+
+<div class="cabinet-spine">
+  <div class="st spine-mark">
+    <div class="st-inner">
+      <div class="spine-mark-hex">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/></svg>
+      </div>
+      <div class="spine-mark-name">Smart Cabinet<sup>™</sup></div>
+    </div>
+  </div>
+  <div class="spine-divider"></div>
+  <div class="st active" data-pane="master">
+    <div class="st-inner">
+      <div class="st-name">Home</div>
+      <div class="st-mode"><div class="st-dot"></div>The anchor</div>
+    </div>
+  </div>
+  <div class="st" data-pane="compliance">
+    <div class="st-inner">
+      <div class="st-name">Compliance</div>
+      <div class="st-mode"><div class="st-dot"></div>Surfacing</div>
+    </div>
+  </div>
+  <div class="st" data-pane="handbook">
+    <div class="st-inner">
+      <div class="st-name">Handbook</div>
+      <div class="st-mode"><div class="st-dot"></div>What should exist</div>
+    </div>
+  </div>
+  <div class="st" data-pane="records">
+    <div class="st-inner">
+      <div class="st-name">Records</div>
+      <div class="st-mode"><div class="st-dot"></div>What does exist</div>
+    </div>
+  </div>
+  <div class="st" data-pane="resolution">
+    <div class="st-inner">
+      <div class="st-name">Resolution</div>
+      <div class="st-mode"><div class="st-dot"></div>Closing the gap</div>
+    </div>
+  </div>
+  <div class="st" data-pane="certification">
+    <div class="st-inner">
+      <div class="st-name">Certification</div>
+      <div class="st-mode"><div class="st-dot"></div>Proven, standing</div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- ═══════════════════════ §00 · MASTER ═══════════════════════ -->
+
+  <div class="pane active" id="pane-master">
+
+    <div class="master-hero">
+      <div class="master-anchor-row">
+        <div class="master-hex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8l8-4 8 4v9l-8 4-8-4z"/>
+            <path d="M4 8l8 4 8-4M12 12v9"/>
+          </svg>
+        </div>
+        <div>
+          <div class="master-eye">Cabinet · Master Surface · v2.0</div>
+          <div class="master-name">Smart Cabinet<sup>™</sup></div>
+          <div class="master-faculty">stand · the source · always held</div>
+        </div>
+      </div>
+
+      <p class="master-tagline">Everything your company is — <b>on record, kept current, ready when anyone asks.</b></p>
+
+      <p class="master-prose">Cabinet is the truth ledger the platform reads from and writes to. Coverage reads it for what the world requires. Assembly writes certification to it. Wonder reads it for what people are doing against it. Ponder synthesizes across all of it. Cabinet does not interpret. <em>It stands.</em></p>
+    </div>
+
+    <!-- Five surfaces · ordered by lifecycle -->
+    <div class="surface-list">
+      <div class="surface-list-eye">
+        <span>Five surfaces · the lifecycle</span>
+        <span>should · is · closing · proven · surfaced</span>
+      </div>
+
+      <div class="surface-row" onclick="showPane('compliance')">
+        <div class="surface-num">01</div>
+        <div class="surface-info">
+          <div class="surface-name">Smart Compliance <span class="surface-verb">— surfacing</span></div>
+          <div class="surface-meta">What's happening across Cabinet right now. Items in motion, items needing attention, items recently certified. The first place anyone looks.</div>
+        </div>
+        <div class="surface-stat"><b>14</b>active items</div>
+        <div class="surface-arrow">→</div>
+      </div>
+
+      <div class="surface-row" onclick="showPane('handbook')">
+        <div class="surface-num">02</div>
+        <div class="surface-info">
+          <div class="surface-name">Smart Handbook <span class="surface-verb">— what should exist</span></div>
+          <div class="surface-meta">The canon. Every standard the company holds itself to. Read by Coverage and Wonder; written by Assembly during certification.</div>
+        </div>
+        <div class="surface-stat"><b>47</b>standards</div>
+        <div class="surface-arrow">→</div>
+      </div>
+
+      <div class="surface-row" onclick="showPane('records')">
+        <div class="surface-num">03</div>
+        <div class="surface-info">
+          <div class="surface-name">Smart Records <span class="surface-verb">— what does exist</span></div>
+          <div class="surface-meta">The actuality. Every signed acknowledgment, every completed practice, every filed document. The kept record against the canon.</div>
+        </div>
+        <div class="surface-stat"><b>312</b>records held</div>
+        <div class="surface-arrow">→</div>
+      </div>
+
+      <div class="surface-row" onclick="showPane('resolution')">
+        <div class="surface-num">04</div>
+        <div class="surface-info">
+          <div class="surface-name">Smart Resolution <span class="surface-verb">— closing the gap</span></div>
+          <div class="surface-meta">The in-motion verb. Items where Handbook and Records disagree, being walked back into alignment. Assembly's working surface.</div>
+        </div>
+        <div class="surface-stat"><b>5</b>in motion</div>
+        <div class="surface-arrow">→</div>
+      </div>
+
+      <div class="surface-row" onclick="showPane('certification')">
+        <div class="surface-num">05</div>
+        <div class="surface-info">
+          <div class="surface-name">Smart Certification <span class="surface-verb">— proven, standing</span></div>
+          <div class="surface-meta">The proof state. Items where the gap is closed, the work is done, the record stands. Quietest of the five. Each entry is a small monument.</div>
+        </div>
+        <div class="surface-stat"><b>18</b>certified Q1</div>
+        <div class="surface-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- What Cabinet currently holds · five categories + people -->
+    <div class="category-panel">
+      <div class="cat-panel-eye">What Cabinet holds · five categories · people parallel</div>
+
+      <div class="cat-grid">
+        <div class="cat-tile">
+          <div class="cat-tile-glyph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+              <path d="M3 7h18" stroke-width="1.2"/>
+              <path d="M3 11h18" stroke-width="1.6"/>
+              <path d="M3 15h18" stroke-width="2"/>
+              <path d="M3 19h18" stroke-width="2.4"/>
+            </svg>
+          </div>
+          <div class="cat-tile-name">Practices</div>
+          <div class="cat-tile-meta">what we do</div>
+          <div class="cat-tile-count">8</div>
+        </div>
+
+        <div class="cat-tile">
+          <div class="cat-tile-glyph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 3h14v18H5z"/>
+              <path d="M8 8h8M8 12h8M8 16h5"/>
+            </svg>
+          </div>
+          <div class="cat-tile-name">Policies</div>
+          <div class="cat-tile-meta">what we agree to</div>
+          <div class="cat-tile-count">12</div>
+        </div>
+
+        <div class="cat-tile">
+          <div class="cat-tile-glyph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7h18"/>
+              <path d="M12 7v8"/>
+              <path d="M9 15h6l-3 4z"/>
+            </svg>
+          </div>
+          <div class="cat-tile-name">Op. Standards</div>
+          <div class="cat-tile-meta">what we deliver</div>
+          <div class="cat-tile-count">9</div>
+        </div>
+
+        <div class="cat-tile">
+          <div class="cat-tile-glyph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 4h14"/><path d="M6 7h12"/>
+              <path d="M8 7v10"/><path d="M16 7v10"/>
+              <path d="M6 17h12"/><path d="M5 20h14"/>
+            </svg>
+          </div>
+          <div class="cat-tile-name">Role Standards</div>
+          <div class="cat-tile-meta">what each seat owes</div>
+          <div class="cat-tile-count">11</div>
+        </div>
+
+        <div class="cat-tile">
+          <div class="cat-tile-glyph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 4h6l2 6h-10z"/>
+              <path d="M5 10h14"/>
+              <path d="M5 10v8h4v-8"/>
+              <path d="M19 10v8h-4v-8"/>
+            </svg>
+          </div>
+          <div class="cat-tile-name">Company Std.</div>
+          <div class="cat-tile-meta">what we are</div>
+          <div class="cat-tile-count">7</div>
+        </div>
+      </div>
+
+      <div class="parallel-row">
+        <div class="parallel-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M5 21a7 7 0 0 1 14 0"/>
+          </svg>
+        </div>
+        <div class="parallel-info">
+          <div class="parallel-name">People — measured against</div>
+          <div class="parallel-meta">Every employee, manager, and leader on the platform — not standards, but the against-which standards are read. Wonder's parallel category.</div>
+        </div>
+        <div class="parallel-count">42</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════ §01 · SMART COMPLIANCE ═══════════════════════ -->
+
+  <div class="pane" id="pane-compliance">
+
+    <div class="surface-hero">
+      <div class="surface-hero-eye">Smart Compliance · surfacing · 04.30.26</div>
+      <h1 class="surface-hero-name">What's <em>happening</em> in Cabinet right now.</h1>
+      <p class="surface-hero-deck">Items in motion, items recently certified, items needing attention. <b>Grouped by category, marked by surface state.</b> The treatment depth tells you where in the lifecycle each item lives — Handbook quiet, Resolution warm, Certification deepest.</p>
+    </div>
+
+    <!-- PRACTICES -->
+    <div class="cat-group">
+      <div class="cat-group-head">
+        <div class="cat-group-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+            <path d="M3 7h18" stroke-width="1.2"/>
+            <path d="M3 11h18" stroke-width="1.6"/>
+            <path d="M3 15h18" stroke-width="2"/>
+            <path d="M3 19h18" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <div class="cat-group-name">Practices · 3 active</div>
+        <div class="cat-group-count">all current</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state certified">Certified</div>
+        <div class="cab-info">
+          <div class="cab-title">Weekly 1:1 cadence — 9 of 9 managers running</div>
+          <div class="cab-meta">Last logged Apr 28 · cycle on track · standing for Q2</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex won"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state records">Records</div>
+        <div class="cab-info">
+          <div class="cab-title">Big Mondays — leadership standup, week 17</div>
+          <div class="cab-meta">Logged this morning · 6 of 6 attended · notes filed</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex won"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state resolution">Resolution</div>
+        <div class="cab-info">
+          <div class="cab-title">Quarterly safety walk — Bay Team window closing</div>
+          <div class="cab-meta">Due Friday · walk not yet logged · owner: Lena Chen</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- POLICIES -->
+    <div class="cat-group">
+      <div class="cat-group-head">
+        <div class="cat-group-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3h14v18H5z"/>
+            <path d="M8 8h8M8 12h8M8 16h5"/>
+          </svg>
+        </div>
+        <div class="cat-group-name">Policies · 4 active</div>
+        <div class="cat-group-count">2 in resolution</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state resolution-deep">Resolution · deep</div>
+        <div class="cab-info">
+          <div class="cab-title">Meal break policy · v2.1 draft</div>
+          <div class="cab-meta">Pending owner review · Bay Team affected · 2-day window</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+          <div class="cab-watch-hex pon"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="1.6"/><path d="M 12 8 Q 6 14 7 19 Q 12 18 12 22 Q 12 18 17 19 Q 18 14 12 8 Z"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state resolution">Resolution</div>
+        <div class="cab-info">
+          <div class="cab-title">Anti-Harassment policy · v4.1 — 4 of 8 unsigned</div>
+          <div class="cab-meta">Updated Mar 28 · acknowledgments outstanding · reminder sent Apr 22</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state handbook">Handbook</div>
+        <div class="cab-info">
+          <div class="cab-title">PTO policy · v3.0 canonical — last revised 02.15.26</div>
+          <div class="cab-meta">All current acknowledgments on file · no action needed</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- OPERATIONAL STANDARDS -->
+    <div class="cat-group">
+      <div class="cat-group-head">
+        <div class="cat-group-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h18"/><path d="M12 7v8"/><path d="M9 15h6l-3 4z"/>
+          </svg>
+        </div>
+        <div class="cat-group-name">Operational Standards · 2 active</div>
+        <div class="cat-group-count">all on threshold</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state certified">Certified</div>
+        <div class="cab-info">
+          <div class="cab-title">Customer SLA · 4-hour ticket response — March: 97%</div>
+          <div class="cab-meta">Threshold met for Q1 · standing for the period</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state records">Records</div>
+        <div class="cab-info">
+          <div class="cab-title">Onboarding completion · 14 days — current cohort: day 11</div>
+          <div class="cab-meta">3 hires in window · all on track · target Apr 18</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex won"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- ROLE STANDARDS -->
+    <div class="cat-group">
+      <div class="cat-group-head">
+        <div class="cat-group-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 4h14"/><path d="M6 7h12"/>
+            <path d="M8 7v10"/><path d="M16 7v10"/>
+            <path d="M6 17h12"/><path d="M5 20h14"/>
+          </svg>
+        </div>
+        <div class="cat-group-name">Role Standards · 2 active</div>
+        <div class="cat-group-count">1 needs review</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state handbook">Handbook</div>
+        <div class="cab-info">
+          <div class="cab-title">Manager accountability · v2.3 canonical</div>
+          <div class="cab-meta">9 managers held to standard · last written by Assembly 03.28.26</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+          <div class="cab-watch-hex won"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg></div></div>
+          <div class="cab-watch-hex pon"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="1.6"/><path d="M 12 8 Q 6 14 7 19 Q 12 18 12 22 Q 12 18 17 19 Q 18 14 12 8 Z"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state resolution">Resolution</div>
+        <div class="cab-info">
+          <div class="cab-title">Classification review · Ashley M — contractor → employee threshold</div>
+          <div class="cab-meta">Maggie flagged Apr 24 · pending HR review · 12 days at threshold</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex pon"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="1.6"/><path d="M 12 8 Q 6 14 7 19 Q 12 18 12 22 Q 12 18 17 19 Q 18 14 12 8 Z"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- COMPANY STANDARDS -->
+    <div class="cat-group">
+      <div class="cat-group-head">
+        <div class="cat-group-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4h6l2 6h-10z"/>
+            <path d="M5 10h14"/>
+            <path d="M5 10v8h4v-8"/>
+            <path d="M19 10v8h-4v-8"/>
+          </svg>
+        </div>
+        <div class="cat-group-name">Company Standards · 1 active</div>
+        <div class="cat-group-count">canonical · standing</div>
+      </div>
+
+      <div class="cab-item">
+        <div class="cab-state handbook">Handbook</div>
+        <div class="cab-info">
+          <div class="cab-title">Customer-first operating principle</div>
+          <div class="cab-meta">Mission posture · canonical · all hands acknowledged</div>
+        </div>
+        <div class="cab-watch">
+          <div class="cab-watch-hex pon"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="1.6"/><path d="M 12 8 Q 6 14 7 19 Q 12 18 12 22 Q 12 18 17 19 Q 18 14 12 8 Z"/></svg></div></div>
+        </div>
+        <div class="cab-arrow">→</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════ §02 · SMART CERTIFICATION ═══════════════════════ -->
+
+  <div class="pane" id="pane-certification">
+
+    <div class="surface-hero">
+      <div class="surface-hero-eye">Smart Certification · the proof state · 04.30.26</div>
+      <h1 class="surface-hero-name">What <em>stands.</em></h1>
+      <p class="surface-hero-deck">Items where the gap is closed, the work is done, the record stands. <b>The quietest of the five surfaces.</b> Each entry is a small monument — date stamped, watching faculties recorded. Nothing here is in motion.</p>
+    </div>
+
+    <!-- Cycle strip · which period -->
+    <div class="cert-cycle-strip">
+      <div class="cycle">
+        <div class="cycle-eye">Q4 · 2025</div>
+        <div class="cycle-title">Closed</div>
+        <div class="cycle-meta">All standards certified · 22 of 22</div>
+        <div class="cycle-stat">Period sealed</div>
+      </div>
+      <div class="cycle current">
+        <div class="cycle-eye">Q1 · 2026 · current</div>
+        <div class="cycle-title">Standing</div>
+        <div class="cycle-meta">18 certified · 2 in resolution · 1 pending</div>
+        <div class="cycle-stat all">Closes 06.30</div>
+      </div>
+      <div class="cycle">
+        <div class="cycle-eye">Q2 · 2026</div>
+        <div class="cycle-title">Forthcoming</div>
+        <div class="cycle-meta">Window opens July 1</div>
+        <div class="cycle-stat">—</div>
+      </div>
+      <div class="cycle">
+        <div class="cycle-eye">Q3 · 2026</div>
+        <div class="cycle-title">—</div>
+        <div class="cycle-meta">Not yet scheduled</div>
+        <div class="cycle-stat">—</div>
+      </div>
+    </div>
+
+    <!-- Q1 certified items table -->
+    <div class="sec">
+      <div class="sec-head">
+        <div class="sec-eye">§01 · Q1 2026 · standing</div>
+        <div class="sec-title">Eighteen certifications, currently standing.</div>
+        <div class="sec-tag">six representative · all categories</div>
+      </div>
+    </div>
+
+    <div class="cert-table">
+      <div class="cert-table-head">
+        <div></div>
+        <div>Standard</div>
+        <div>Certified</div>
+        <div>By</div>
+        <div></div>
+      </div>
+
+      <!-- Practices -->
+      <div class="cert-row">
+        <div class="cert-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+            <path d="M3 7h18" stroke-width="1.2"/>
+            <path d="M3 11h18" stroke-width="1.6"/>
+            <path d="M3 15h18" stroke-width="2"/>
+            <path d="M3 19h18" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-title">Weekly 1:1 cadence — 9 of 9 managers, 13 weeks</div>
+          <div class="cert-meta">Practices · cadence threshold met every week of the period</div>
+        </div>
+        <div class="cert-stamp"><b>03.31.26</b>14:22 PT</div>
+        <div class="cert-by">Assembly</div>
+        <div><span class="cert-stand">Standing</span></div>
+      </div>
+
+      <!-- Policies -->
+      <div class="cert-row">
+        <div class="cert-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3h14v18H5z"/>
+            <path d="M8 8h8M8 12h8M8 16h5"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-title">PTO policy · v3.0 — all-hands acknowledgment current</div>
+          <div class="cert-meta">Policies · 42 of 42 acknowledgments on file</div>
+        </div>
+        <div class="cert-stamp"><b>03.28.26</b>09:48 PT</div>
+        <div class="cert-by">Assembly</div>
+        <div><span class="cert-stand">Standing</span></div>
+      </div>
+
+      <div class="cert-row">
+        <div class="cert-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3h14v18H5z"/>
+            <path d="M8 8h8M8 12h8M8 16h5"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-title">Code of Conduct · v2.3 — quarterly cycle complete</div>
+          <div class="cert-meta">Policies · 100% acknowledged across all employees</div>
+        </div>
+        <div class="cert-stamp"><b>03.20.26</b>16:01 PT</div>
+        <div class="cert-by">Assembly</div>
+        <div><span class="cert-stand">Standing</span></div>
+      </div>
+
+      <!-- Operational Standards -->
+      <div class="cert-row">
+        <div class="cert-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h18"/><path d="M12 7v8"/><path d="M9 15h6l-3 4z"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-title">Customer SLA · 4-hour ticket response — March 97%</div>
+          <div class="cert-meta">Op. Standard · threshold met every week · cycle closed</div>
+        </div>
+        <div class="cert-stamp"><b>04.02.26</b>10:15 PT</div>
+        <div class="cert-by">Assembly</div>
+        <div><span class="cert-stand">Standing</span></div>
+      </div>
+
+      <!-- Role Standards -->
+      <div class="cert-row">
+        <div class="cert-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 4h14"/><path d="M6 7h12"/>
+            <path d="M8 7v10"/><path d="M16 7v10"/>
+            <path d="M6 17h12"/><path d="M5 20h14"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-title">Manager accountability · v2.3 — all managers in cadence</div>
+          <div class="cert-meta">Role Standard · 9 of 9 managers held to standard for the period</div>
+        </div>
+        <div class="cert-stamp"><b>03.31.26</b>14:30 PT</div>
+        <div class="cert-by">Assembly</div>
+        <div><span class="cert-stand">Standing</span></div>
+      </div>
+
+      <!-- Company Standards -->
+      <div class="cert-row">
+        <div class="cert-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4h6l2 6h-10z"/>
+            <path d="M5 10h14"/>
+            <path d="M5 10v8h4v-8"/>
+            <path d="M19 10v8h-4v-8"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-title">Customer-first operating principle — all-hands acknowledged</div>
+          <div class="cert-meta">Company Standard · canonical posture · standing for the year</div>
+        </div>
+        <div class="cert-stamp"><b>01.15.26</b>11:00 PT</div>
+        <div class="cert-by">Assembly</div>
+        <div><span class="cert-stand">Standing</span></div>
+      </div>
+
+    </div>
+
+    <p style="font-family:var(--serif);font-style:italic;font-weight:300;font-size:1.1rem;color:var(--sand-3);max-width:680px;margin-top:24px;">A foundation that announces itself is no longer a foundation. <em>This surface is the quietest of the five because the work it shows is already done.</em></p>
+
+  </div>
+
+  <!-- ═══════════════════════ §03 · SMART HANDBOOK ═══════════════════════ -->
+
+  <div class="pane" id="pane-handbook">
+
+    <div class="surface-hero">
+      <div class="surface-hero-eye">Smart Handbook · what should exist · current edition 04.30.26</div>
+      <h1 class="surface-hero-name">The <em>canon.</em></h1>
+      <p class="surface-hero-deck">Every standard the company holds itself to. <b>Organized by category, ordered like a book.</b> Each chapter is one of the five canonical categories. Each entry carries its version, last revision, owner, and the faculties currently watching it. Read by Coverage and Wonder. Written by Assembly during certification.</p>
+    </div>
+
+    <!-- Table of contents -->
+    <div class="hb-toc">
+      <div class="hb-toc-eye">Table of contents · five chapters</div>
+      <div class="hb-toc-list">
+        <div class="hb-toc-row" onclick="document.getElementById('hb-practices').scrollIntoView({behavior:'smooth',block:'start'});">
+          <div class="hb-toc-num">I</div>
+          <div class="hb-toc-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 7h18" stroke-width="1.2"/><path d="M3 11h18" stroke-width="1.6"/><path d="M3 15h18" stroke-width="2"/><path d="M3 19h18" stroke-width="2.4"/></svg></div>
+          <div class="hb-toc-name">Practices</div>
+          <div class="hb-toc-count">8 entries</div>
+        </div>
+        <div class="hb-toc-row" onclick="document.getElementById('hb-policies').scrollIntoView({behavior:'smooth',block:'start'});">
+          <div class="hb-toc-num">II</div>
+          <div class="hb-toc-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <div class="hb-toc-name">Policies</div>
+          <div class="hb-toc-count">12 entries</div>
+        </div>
+        <div class="hb-toc-row" onclick="document.getElementById('hb-ops').scrollIntoView({behavior:'smooth',block:'start'});">
+          <div class="hb-toc-num">III</div>
+          <div class="hb-toc-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18"/><path d="M12 7v8"/><path d="M9 15h6l-3 4z"/></svg></div>
+          <div class="hb-toc-name">Operational Standards</div>
+          <div class="hb-toc-count">9 entries</div>
+        </div>
+        <div class="hb-toc-row" onclick="document.getElementById('hb-roles').scrollIntoView({behavior:'smooth',block:'start'});">
+          <div class="hb-toc-num">IV</div>
+          <div class="hb-toc-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14"/><path d="M6 7h12"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M6 17h12"/><path d="M5 20h14"/></svg></div>
+          <div class="hb-toc-name">Role Standards</div>
+          <div class="hb-toc-count">11 entries</div>
+        </div>
+        <div class="hb-toc-row" onclick="document.getElementById('hb-company').scrollIntoView({behavior:'smooth',block:'start'});">
+          <div class="hb-toc-num">V</div>
+          <div class="hb-toc-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l2 6h-10z"/><path d="M5 10h14"/><path d="M5 10v8h4v-8"/><path d="M19 10v8h-4v-8"/></svg></div>
+          <div class="hb-toc-name">Company Standards</div>
+          <div class="hb-toc-count">7 entries</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER I · PRACTICES -->
+    <div class="hb-chapter" id="hb-practices">
+      <div class="hb-chapter-head">
+        <div class="hb-chapter-num">Chapter I</div>
+        <div class="hb-chapter-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 7h18" stroke-width="1.2"/><path d="M3 11h18" stroke-width="1.6"/><path d="M3 15h18" stroke-width="2"/><path d="M3 19h18" stroke-width="2.4"/></svg></div>
+        <h2 class="hb-chapter-name">Practices <em>— what we do.</em></h2>
+        <div class="hb-chapter-tag">8 entries · all current</div>
+      </div>
+
+      <div class="hb-entry">
+        <div class="hb-entry-num">P-01</div>
+        <div class="hb-entry-body">
+          <div class="hb-entry-title">Weekly 1:1 cadence</div>
+          <div class="hb-entry-prose">Every people-manager holds a documented weekly 1:1 with each direct report. The cadence may not skip more than one week without a logged reason. Read by Wonder for individual cadence; written by Assembly each quarter at certification.</div>
+          <div class="hb-entry-foot">
+            <span class="hb-stamp">v2.3 · canonical</span>
+            <span class="hb-stamp">last written 03.28.26</span>
+            <span class="hb-stamp">owner · CEO</span>
+          </div>
+        </div>
+        <div class="hb-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+          <div class="cab-watch-hex won"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg></div></div>
+        </div>
+      </div>
+
+      <div class="hb-entry">
+        <div class="hb-entry-num">P-02</div>
+        <div class="hb-entry-body">
+          <div class="hb-entry-title">Big Mondays — leadership standup</div>
+          <div class="hb-entry-prose">Every Monday at 9:00 PT, the leadership team holds a 30-minute standup. Notes are filed to Cabinet within four hours. The cadence is canonical to the company's operating rhythm.</div>
+          <div class="hb-entry-foot">
+            <span class="hb-stamp">v1.4 · canonical</span>
+            <span class="hb-stamp">last written 02.15.26</span>
+            <span class="hb-stamp">owner · CEO</span>
+          </div>
+        </div>
+        <div class="hb-watch">
+          <div class="cab-watch-hex won"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg></div></div>
+        </div>
+      </div>
+
+      <div class="hb-entry">
+        <div class="hb-entry-num">P-03</div>
+        <div class="hb-entry-body">
+          <div class="hb-entry-title">Quarterly safety walks</div>
+          <div class="hb-entry-prose">Each operating site receives a documented safety walk once per quarter. The walk is logged within 24 hours of completion. Required by Cal-OSHA for sites of ten or more.</div>
+          <div class="hb-entry-foot">
+            <span class="hb-stamp">v3.0 · canonical</span>
+            <span class="hb-stamp">last written 01.10.26</span>
+            <span class="hb-stamp">owner · Operations</span>
+          </div>
+        </div>
+        <div class="hb-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER II · POLICIES -->
+    <div class="hb-chapter" id="hb-policies">
+      <div class="hb-chapter-head">
+        <div class="hb-chapter-num">Chapter II</div>
+        <div class="hb-chapter-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <h2 class="hb-chapter-name">Policies <em>— what we agree to.</em></h2>
+        <div class="hb-chapter-tag">12 entries · 2 in resolution</div>
+      </div>
+
+      <div class="hb-entry">
+        <div class="hb-entry-num">PO-01</div>
+        <div class="hb-entry-body">
+          <div class="hb-entry-title">Anti-Harassment policy</div>
+          <div class="hb-entry-prose">The company's commitment to a workplace free of harassment, including reporting procedures, investigation protocols, and protections against retaliation. Acknowledged annually by all employees.</div>
+          <div class="hb-entry-foot">
+            <span class="hb-stamp">v4.1 · canonical</span>
+            <span class="hb-stamp">last written 03.28.26</span>
+            <span class="hb-stamp">owner · CEO</span>
+          </div>
+        </div>
+        <div class="hb-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+        </div>
+      </div>
+
+      <div class="hb-entry">
+        <div class="hb-entry-num">PO-02</div>
+        <div class="hb-entry-body">
+          <div class="hb-entry-title">PTO policy</div>
+          <div class="hb-entry-prose">Paid time off accrual, request procedures, blackout dates, and carryover rules. Includes sick leave thresholds per California state law (56 hours annually as of 04.22.26).</div>
+          <div class="hb-entry-foot">
+            <span class="hb-stamp">v3.0 · canonical</span>
+            <span class="hb-stamp">last written 02.15.26</span>
+            <span class="hb-stamp">owner · HR</span>
+          </div>
+        </div>
+        <div class="hb-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+        </div>
+      </div>
+
+      <div class="hb-entry">
+        <div class="hb-entry-num">PO-03</div>
+        <div class="hb-entry-body">
+          <div class="hb-entry-title">Meal break policy <span class="hb-flag">in resolution · v2.1 draft</span></div>
+          <div class="hb-entry-prose">Required meal periods, timing thresholds, and waiver provisions per California Labor Code §512. Currently being amended to reflect Bay Team operating hours.</div>
+          <div class="hb-entry-foot">
+            <span class="hb-stamp">v2.0 · canonical</span>
+            <span class="hb-stamp">v2.1 in resolution</span>
+            <span class="hb-stamp">owner · HR</span>
+          </div>
+        </div>
+        <div class="hb-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+          <div class="cab-watch-hex pon"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="1.6"/><path d="M 12 8 Q 6 14 7 19 Q 12 18 12 22 Q 12 18 17 19 Q 18 14 12 8 Z"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER III · OPS -->
+    <div class="hb-chapter" id="hb-ops">
+      <div class="hb-chapter-head">
+        <div class="hb-chapter-num">Chapter III</div>
+        <div class="hb-chapter-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18"/><path d="M12 7v8"/><path d="M9 15h6l-3 4z"/></svg></div>
+        <h2 class="hb-chapter-name">Operational Standards <em>— what we deliver.</em></h2>
+        <div class="hb-chapter-tag">9 entries · all on threshold</div>
+      </div>
+
+      <div class="hb-entry">
+        <div class="hb-entry-num">OS-01</div>
+        <div class="hb-entry-body">
+          <div class="hb-entry-title">Customer SLA · 4-hour ticket response</div>
+          <div class="hb-entry-prose">All inbound customer tickets receive a substantive first response within four business hours. Threshold met when 95% of monthly tickets are responded to inside the window.</div>
+          <div class="hb-entry-foot">
+            <span class="hb-stamp">v1.2 · canonical</span>
+            <span class="hb-stamp">last written 01.05.26</span>
+            <span class="hb-stamp">owner · CX</span>
+          </div>
+        </div>
+        <div class="hb-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+        </div>
+      </div>
+
+      <div class="hb-entry">
+        <div class="hb-entry-num">OS-02</div>
+        <div class="hb-entry-body">
+          <div class="hb-entry-title">Onboarding completion · 14 days</div>
+          <div class="hb-entry-prose">Every new hire completes onboarding within 14 calendar days of start. Includes I-9 verification, handbook acknowledgment, equipment provisioning, and first 1:1 with manager.</div>
+          <div class="hb-entry-foot">
+            <span class="hb-stamp">v2.0 · canonical</span>
+            <span class="hb-stamp">last written 11.20.25</span>
+            <span class="hb-stamp">owner · HR</span>
+          </div>
+        </div>
+        <div class="hb-watch">
+          <div class="cab-watch-hex won"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER IV · ROLES -->
+    <div class="hb-chapter" id="hb-roles">
+      <div class="hb-chapter-head">
+        <div class="hb-chapter-num">Chapter IV</div>
+        <div class="hb-chapter-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14"/><path d="M6 7h12"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M6 17h12"/><path d="M5 20h14"/></svg></div>
+        <h2 class="hb-chapter-name">Role Standards <em>— what each seat owes.</em></h2>
+        <div class="hb-chapter-tag">11 entries · all standing</div>
+      </div>
+
+      <div class="hb-entry">
+        <div class="hb-entry-num">R-01</div>
+        <div class="hb-entry-body">
+          <div class="hb-entry-title">Manager accountability standard</div>
+          <div class="hb-entry-prose">Every people-manager holds the weekly 1:1 cadence, the quarterly performance review cycle, and the documented feedback record for each direct report. Manager Accountability is the most-watched standard in Cabinet.</div>
+          <div class="hb-entry-foot">
+            <span class="hb-stamp">v2.3 · canonical</span>
+            <span class="hb-stamp">last written 03.28.26</span>
+            <span class="hb-stamp">owner · CEO</span>
+          </div>
+        </div>
+        <div class="hb-watch">
+          <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+          <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+          <div class="cab-watch-hex won"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg></div></div>
+          <div class="cab-watch-hex pon"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="1.6"/><path d="M 12 8 Q 6 14 7 19 Q 12 18 12 22 Q 12 18 17 19 Q 18 14 12 8 Z"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER V · COMPANY -->
+    <div class="hb-chapter" id="hb-company">
+      <div class="hb-chapter-head">
+        <div class="hb-chapter-num">Chapter V</div>
+        <div class="hb-chapter-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l2 6h-10z"/><path d="M5 10h14"/><path d="M5 10v8h4v-8"/><path d="M19 10v8h-4v-8"/></svg></div>
+        <h2 class="hb-chapter-name">Company Standards <em>— what we are.</em></h2>
+        <div class="hb-chapter-tag">7 entries · canonical · standing</div>
+      </div>
+
+      <div class="hb-entry">
+        <div class="hb-entry-num">CO-01</div>
+        <div class="hb-entry-body">
+          <div class="hb-entry-title">Customer-first operating principle</div>
+          <div class="hb-entry-prose">Every functional decision is evaluated against its effect on customer outcomes before its effect on internal convenience. The canonical posture of the company.</div>
+          <div class="hb-entry-foot">
+            <span class="hb-stamp">v1.0 · canonical</span>
+            <span class="hb-stamp">last written 01.15.26</span>
+            <span class="hb-stamp">owner · CEO</span>
+          </div>
+        </div>
+        <div class="hb-watch">
+          <div class="cab-watch-hex pon"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="1.6"/><path d="M 12 8 Q 6 14 7 19 Q 12 18 12 22 Q 12 18 17 19 Q 18 14 12 8 Z"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════ §04 · SMART RECORDS ═══════════════════════ -->
+
+  <div class="pane" id="pane-records">
+
+    <div class="surface-hero">
+      <div class="surface-hero-eye">Smart Records · what does exist · 312 records held</div>
+      <h1 class="surface-hero-name">The <em>kept record.</em></h1>
+      <p class="surface-hero-deck">Every signed acknowledgment. Every completed practice. Every filed document. <b>People doing things against standards.</b> Records is the receipt to Handbook's rule. Reverse-chronological. Filterable. Dense by design — this is where bulk lives.</p>
+    </div>
+
+    <!-- Records summary strip -->
+    <div class="rec-strip">
+      <div class="rec-stat">
+        <div class="rec-stat-label">Total held</div>
+        <div class="rec-stat-value">312</div>
+        <div class="rec-stat-meta">All categories · Q1 cycle</div>
+      </div>
+      <div class="rec-stat">
+        <div class="rec-stat-label">This week</div>
+        <div class="rec-stat-value">28</div>
+        <div class="rec-stat-meta">17 acknowledgments · 11 practices logged</div>
+      </div>
+      <div class="rec-stat">
+        <div class="rec-stat-label">People with records</div>
+        <div class="rec-stat-value">42 of 42</div>
+        <div class="rec-stat-meta">All employees represented</div>
+      </div>
+      <div class="rec-stat">
+        <div class="rec-stat-label">Oldest standing</div>
+        <div class="rec-stat-value">Jan 15</div>
+        <div class="rec-stat-meta">Customer-first acknowledgment</div>
+      </div>
+    </div>
+
+    <!-- Records ledger -->
+    <div class="rec-ledger">
+      <div class="rec-ledger-head">
+        <div>When</div>
+        <div>Who</div>
+        <div>Did what · against which standard</div>
+        <div>Type</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">04.30 <span class="rec-when-time">14:22</span></div>
+        <div class="rec-who"><div class="rec-avatar">PS</div>Priya S.</div>
+        <div class="rec-what">
+          <div class="rec-action">acknowledged <b>Anti-Harassment policy v4.1</b></div>
+          <div class="rec-cat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Policies</div>
+        </div>
+        <div class="rec-type ack">Acknowledgment</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">04.30 <span class="rec-when-time">11:14</span></div>
+        <div class="rec-who"><div class="rec-avatar">LC</div>Lena C.</div>
+        <div class="rec-what">
+          <div class="rec-action">logged <b>Big Mondays week 17</b> — 6 of 6 attended</div>
+          <div class="rec-cat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 7h18" stroke-width="1.2"/><path d="M3 11h18" stroke-width="1.6"/><path d="M3 15h18" stroke-width="2"/><path d="M3 19h18" stroke-width="2.4"/></svg>Practices</div>
+        </div>
+        <div class="rec-type log">Practice log</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">04.30 <span class="rec-when-time">09:48</span></div>
+        <div class="rec-who"><div class="rec-avatar">JP</div>James P.</div>
+        <div class="rec-what">
+          <div class="rec-action">held <b>weekly 1:1</b> with Sofia R.</div>
+          <div class="rec-cat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 7h18" stroke-width="1.2"/><path d="M3 11h18" stroke-width="1.6"/><path d="M3 15h18" stroke-width="2"/><path d="M3 19h18" stroke-width="2.4"/></svg>Practices</div>
+        </div>
+        <div class="rec-type log">Practice log</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">04.29 <span class="rec-when-time">16:30</span></div>
+        <div class="rec-who"><div class="rec-avatar">MR</div>Maria R.</div>
+        <div class="rec-what">
+          <div class="rec-action">acknowledged <b>PTO policy v3.0</b></div>
+          <div class="rec-cat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Policies</div>
+        </div>
+        <div class="rec-type ack">Acknowledgment</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">04.29 <span class="rec-when-time">14:05</span></div>
+        <div class="rec-who"><div class="rec-avatar">AB</div>Ashley B.</div>
+        <div class="rec-what">
+          <div class="rec-action">filed <b>I-9 reverification</b> — Form I-9 Section 3</div>
+          <div class="rec-cat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Policies</div>
+        </div>
+        <div class="rec-type doc">Document filed</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">04.29 <span class="rec-when-time">10:12</span></div>
+        <div class="rec-who"><div class="rec-avatar">KH</div>Kate H.</div>
+        <div class="rec-what">
+          <div class="rec-action">completed <b>quarterly safety walk</b> — North site</div>
+          <div class="rec-cat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 7h18" stroke-width="1.2"/><path d="M3 11h18" stroke-width="1.6"/><path d="M3 15h18" stroke-width="2"/><path d="M3 19h18" stroke-width="2.4"/></svg>Practices</div>
+        </div>
+        <div class="rec-type log">Practice log</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">04.28 <span class="rec-when-time">17:50</span></div>
+        <div class="rec-who"><div class="rec-avatar">DC</div>Devon C.</div>
+        <div class="rec-what">
+          <div class="rec-action">logged <b>customer ticket response</b> — 2h 14m</div>
+          <div class="rec-cat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18"/><path d="M12 7v8"/><path d="M9 15h6l-3 4z"/></svg>Op. Standards</div>
+        </div>
+        <div class="rec-type log">Threshold met</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">04.28 <span class="rec-when-time">15:20</span></div>
+        <div class="rec-who"><div class="rec-avatar">SR</div>Sofia R.</div>
+        <div class="rec-what">
+          <div class="rec-action">completed <b>onboarding</b> — day 11 of 14</div>
+          <div class="rec-cat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18"/><path d="M12 7v8"/><path d="M9 15h6l-3 4z"/></svg>Op. Standards</div>
+        </div>
+        <div class="rec-type log">Threshold met</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">04.28 <span class="rec-when-time">11:45</span></div>
+        <div class="rec-who"><div class="rec-avatar">LC</div>Lena C.</div>
+        <div class="rec-what">
+          <div class="rec-action">held <b>weekly 1:1</b> with James P., Priya S., and 4 others</div>
+          <div class="rec-cat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 7h18" stroke-width="1.2"/><path d="M3 11h18" stroke-width="1.6"/><path d="M3 15h18" stroke-width="2"/><path d="M3 19h18" stroke-width="2.4"/></svg>Practices</div>
+        </div>
+        <div class="rec-type log">Practice log</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">04.27 <span class="rec-when-time">14:08</span></div>
+        <div class="rec-who"><div class="rec-avatar">PS</div>Priya S.</div>
+        <div class="rec-what">
+          <div class="rec-action">acknowledged <b>Code of Conduct v2.3</b></div>
+          <div class="rec-cat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Policies</div>
+        </div>
+        <div class="rec-type ack">Acknowledgment</div>
+      </div>
+
+    </div>
+
+    <p style="font-family:var(--sans);font-size:.86rem;color:var(--t3);margin-top:18px;text-align:center;">— showing 10 of 312 records · <span style="color:var(--sand-3);text-decoration:underline;cursor:pointer;">load full ledger</span> —</p>
+
+  </div>
+
+  <!-- ═══════════════════════ §05 · SMART RESOLUTION ═══════════════════════ -->
+
+  <div class="pane" id="pane-resolution">
+
+    <div class="surface-hero">
+      <div class="surface-hero-eye">Smart Resolution · closing the gap · 5 in motion</div>
+      <h1 class="surface-hero-name">In <em>motion.</em></h1>
+      <p class="surface-hero-deck">Items where Handbook and Records disagree, being walked back into alignment. <b>The only working surface with a verb-arc.</b> Each item moves through five canonical lifecycle stages — diagnostic, guidance, administration, execution, outcome. Assembly's surface; the place where standards become certifiable again.</p>
+    </div>
+
+    <!-- Lifecycle key -->
+    <div class="lc-key">
+      <div class="lc-key-eye">The five stages</div>
+      <div class="lc-key-stages">
+        <div class="lc-stage-key">
+          <div class="lc-stage-num">01</div>
+          <div class="lc-stage-name">Diagnostic</div>
+          <div class="lc-stage-desc">What is the gap?</div>
+        </div>
+        <div class="lc-arrow">→</div>
+        <div class="lc-stage-key">
+          <div class="lc-stage-num">02</div>
+          <div class="lc-stage-name">Guidance</div>
+          <div class="lc-stage-desc">What's the move?</div>
+        </div>
+        <div class="lc-arrow">→</div>
+        <div class="lc-stage-key">
+          <div class="lc-stage-num">03</div>
+          <div class="lc-stage-name">Administration</div>
+          <div class="lc-stage-desc">Who owns it?</div>
+        </div>
+        <div class="lc-arrow">→</div>
+        <div class="lc-stage-key">
+          <div class="lc-stage-num">04</div>
+          <div class="lc-stage-name">Execution</div>
+          <div class="lc-stage-desc">In progress.</div>
+        </div>
+        <div class="lc-arrow">→</div>
+        <div class="lc-stage-key">
+          <div class="lc-stage-num">05</div>
+          <div class="lc-stage-name">Outcome</div>
+          <div class="lc-stage-desc">Closed, certifiable.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resolution items -->
+    <div class="res-stack">
+
+      <!-- Item 1 · Meal break · stage 02 guidance -->
+      <div class="res-item" data-stage="guidance">
+        <div class="res-item-head">
+          <div class="res-item-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <div class="res-item-cat">Policies · Meal break v2.1</div>
+          <div class="res-item-stage stage-02">02 · Guidance</div>
+        </div>
+        <h3 class="res-item-title">Meal break policy needs amendment for Bay Team operating hours.</h3>
+        <p class="res-item-prose">California Labor Code §512 requires a meal period after 5 hours. Bay Team's split shift currently violates the canonical policy. <em>Maggie has drafted v2.1 amendment language; pending HR review before circulation.</em></p>
+
+        <div class="res-progress">
+          <div class="lc-bar">
+            <div class="lc-cell done"><span class="lc-cell-num">01</span><span class="lc-cell-name">Diagnostic</span></div>
+            <div class="lc-cell active"><span class="lc-cell-num">02</span><span class="lc-cell-name">Guidance</span></div>
+            <div class="lc-cell"><span class="lc-cell-num">03</span><span class="lc-cell-name">Administration</span></div>
+            <div class="lc-cell"><span class="lc-cell-num">04</span><span class="lc-cell-name">Execution</span></div>
+            <div class="lc-cell"><span class="lc-cell-num">05</span><span class="lc-cell-name">Outcome</span></div>
+          </div>
+        </div>
+
+        <div class="res-item-foot">
+          <div class="res-foot-meta">Owner · HR · Lena C.</div>
+          <div class="res-foot-meta">Window · 2 days</div>
+          <div class="res-foot-watch">
+            <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+            <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+            <div class="cab-watch-hex pon"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="1.6"/><path d="M 12 8 Q 6 14 7 19 Q 12 18 12 22 Q 12 18 17 19 Q 18 14 12 8 Z"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2 · Anti-harassment acknowledgments · stage 04 execution -->
+      <div class="res-item" data-stage="execution">
+        <div class="res-item-head">
+          <div class="res-item-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <div class="res-item-cat">Policies · Anti-Harassment v4.1</div>
+          <div class="res-item-stage stage-04">04 · Execution</div>
+        </div>
+        <h3 class="res-item-title">Four employees have not acknowledged the v4.1 update.</h3>
+        <p class="res-item-prose">Updated Mar 28; window closes 05.05. James Park, Sofia Reyes, Devon Carter, and Marcus Hill outstanding. <em>Reminders sent Apr 22 and Apr 29; one-on-one follow-ups in progress.</em></p>
+
+        <div class="res-progress">
+          <div class="lc-bar">
+            <div class="lc-cell done"><span class="lc-cell-num">01</span><span class="lc-cell-name">Diagnostic</span></div>
+            <div class="lc-cell done"><span class="lc-cell-num">02</span><span class="lc-cell-name">Guidance</span></div>
+            <div class="lc-cell done"><span class="lc-cell-num">03</span><span class="lc-cell-name">Administration</span></div>
+            <div class="lc-cell active"><span class="lc-cell-num">04</span><span class="lc-cell-name">Execution</span></div>
+            <div class="lc-cell"><span class="lc-cell-num">05</span><span class="lc-cell-name">Outcome</span></div>
+          </div>
+        </div>
+
+        <div class="res-item-foot">
+          <div class="res-foot-meta">Owner · HR · Lena C.</div>
+          <div class="res-foot-meta">Window · 5 days · 4 of 8 unsigned</div>
+          <div class="res-foot-watch">
+            <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+            <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3 · Classification review · stage 01 diagnostic -->
+      <div class="res-item" data-stage="diagnostic">
+        <div class="res-item-head">
+          <div class="res-item-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14"/><path d="M6 7h12"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M6 17h12"/><path d="M5 20h14"/></svg></div>
+          <div class="res-item-cat">Role Standards · Classification</div>
+          <div class="res-item-stage stage-01">01 · Diagnostic</div>
+        </div>
+        <h3 class="res-item-title">Ashley M.'s contractor status crosses the employee threshold.</h3>
+        <p class="res-item-prose">Maggie flagged Apr 24 — 12 days at threshold. Ashley has been working full-time hours under contractor classification for three consecutive weeks. <em>Pending HR diagnostic review of work patterns and CA AB-5 applicability.</em></p>
+
+        <div class="res-progress">
+          <div class="lc-bar">
+            <div class="lc-cell active"><span class="lc-cell-num">01</span><span class="lc-cell-name">Diagnostic</span></div>
+            <div class="lc-cell"><span class="lc-cell-num">02</span><span class="lc-cell-name">Guidance</span></div>
+            <div class="lc-cell"><span class="lc-cell-num">03</span><span class="lc-cell-name">Administration</span></div>
+            <div class="lc-cell"><span class="lc-cell-num">04</span><span class="lc-cell-name">Execution</span></div>
+            <div class="lc-cell"><span class="lc-cell-num">05</span><span class="lc-cell-name">Outcome</span></div>
+          </div>
+        </div>
+
+        <div class="res-item-foot">
+          <div class="res-foot-meta">Owner · HR · pending assignment</div>
+          <div class="res-foot-meta">Window · open</div>
+          <div class="res-foot-watch">
+            <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+            <div class="cab-watch-hex pon"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="1.6"/><path d="M 12 8 Q 6 14 7 19 Q 12 18 12 22 Q 12 18 17 19 Q 18 14 12 8 Z"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4 · I-9 reverification · stage 03 administration -->
+      <div class="res-item" data-stage="administration">
+        <div class="res-item-head">
+          <div class="res-item-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <div class="res-item-cat">Policies · I-9 reverification</div>
+          <div class="res-item-stage stage-03">03 · Administration</div>
+        </div>
+        <h3 class="res-item-title">Maria R.'s I-9 reverification due in 4 days.</h3>
+        <p class="res-item-prose">Section 3 reverification triggered by document expiration on file. <em>Maria has been notified; Form I-9 packet prepared by HR; awaiting Maria's appointment confirmation.</em></p>
+
+        <div class="res-progress">
+          <div class="lc-bar">
+            <div class="lc-cell done"><span class="lc-cell-num">01</span><span class="lc-cell-name">Diagnostic</span></div>
+            <div class="lc-cell done"><span class="lc-cell-num">02</span><span class="lc-cell-name">Guidance</span></div>
+            <div class="lc-cell active"><span class="lc-cell-num">03</span><span class="lc-cell-name">Administration</span></div>
+            <div class="lc-cell"><span class="lc-cell-num">04</span><span class="lc-cell-name">Execution</span></div>
+            <div class="lc-cell"><span class="lc-cell-num">05</span><span class="lc-cell-name">Outcome</span></div>
+          </div>
+        </div>
+
+        <div class="res-item-foot">
+          <div class="res-foot-meta">Owner · HR · Lena C.</div>
+          <div class="res-foot-meta">Window · 4 days</div>
+          <div class="res-foot-watch">
+            <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+            <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 5 · Bay safety walk · stage 05 outcome -->
+      <div class="res-item" data-stage="outcome">
+        <div class="res-item-head">
+          <div class="res-item-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 7h18" stroke-width="1.2"/><path d="M3 11h18" stroke-width="1.6"/><path d="M3 15h18" stroke-width="2"/><path d="M3 19h18" stroke-width="2.4"/></svg></div>
+          <div class="res-item-cat">Practices · Quarterly safety walk</div>
+          <div class="res-item-stage stage-05">05 · Outcome</div>
+        </div>
+        <h3 class="res-item-title">Bay Team safety walk completed and logged.</h3>
+        <p class="res-item-prose">Walk completed Apr 30 by Lena C. with site supervisor. Three minor observations filed; no findings requiring escalation. <em>Cabinet record updated; standard returns to certifiable state at next certification cycle.</em></p>
+
+        <div class="res-progress">
+          <div class="lc-bar">
+            <div class="lc-cell done"><span class="lc-cell-num">01</span><span class="lc-cell-name">Diagnostic</span></div>
+            <div class="lc-cell done"><span class="lc-cell-num">02</span><span class="lc-cell-name">Guidance</span></div>
+            <div class="lc-cell done"><span class="lc-cell-num">03</span><span class="lc-cell-name">Administration</span></div>
+            <div class="lc-cell done"><span class="lc-cell-num">04</span><span class="lc-cell-name">Execution</span></div>
+            <div class="lc-cell active outcome"><span class="lc-cell-num">05</span><span class="lc-cell-name">Outcome · closed</span></div>
+          </div>
+        </div>
+
+        <div class="res-item-foot">
+          <div class="res-foot-meta">Closed by · Lena C.</div>
+          <div class="res-foot-meta">Period · returned to standing</div>
+          <div class="res-foot-watch">
+            <div class="cab-watch-hex cov"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div></div>
+            <div class="cab-watch-hex asm"><div class="cab-watch-ring"></div><div class="cab-watch-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  function showPane(name){
+    document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.st').forEach(t=>t.classList.remove('active'));
+    document.getElementById('pane-'+name).classList.add('active');
+    document.querySelector('.st[data-pane="'+name+'"]').classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('.st').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      const pane=tab.dataset.pane;
+      if(pane && ['master','compliance','handbook','records','resolution','certification'].includes(pane)) showPane(pane);
+    });
+  });
+  /* §6 · Sticky scroll · add .scrolled to chrome when scrollY > 8px */
+  (function(){
+    const chrome = document.querySelector('.chrome');
+    if(!chrome) return;
+    let ticking = false;
+    function update(){
+      if(window.scrollY > 8) chrome.classList.add('scrolled');
+      else chrome.classList.remove('scrolled');
+      ticking = false;
+    }
+    window.addEventListener('scroll',()=>{
+      if(!ticking){ window.requestAnimationFrame(update); ticking = true; }
+    },{passive:true});
+    update();
+  })();
+</script>
+
+</body>
+</html>

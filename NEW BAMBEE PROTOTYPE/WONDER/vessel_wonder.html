@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ponder · Wonder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ════════════════════════════════════════════════════════════
+   PROPERTIES & KEYFRAMES
+════════════════════════════════════════════════════════════ */
+@keyframes vessel-arrive {
+  0%   { transform: translateX(105%); opacity: 0; }
+  60%  { transform: translateX(-1%); opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+/* HC-03 T01 · Card Landing — major positions */
+@keyframes cardLanding {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* HC-03 T03 · Signal Emergence — inner cards */
+@keyframes signalEmerge {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pulseSoft {
+  0%, 100% { opacity: .85; }
+  50%      { opacity: 1; }
+}
+@keyframes sheen {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+/* ════════════════════════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════════════════════════ */
+:root {
+  /* Plum scale */
+  --p950: #0F0820;
+  --p900: #1A0F2E;
+  --p800: #261540;
+  --p700: #341E5C;
+  --p600: #4A2E72;
+  --p500: #5B4FCF;
+  --p400: #9B6DD4;
+  --p300: #C4A0F0;
+  --p200: #E0D4EE;
+  --p100: #F0E9F7;
+
+  --maggie:           #5B4FCF;
+  --maggie-soft:      rgba(91, 79, 207, .06);
+  --maggie-line:      rgba(91, 79, 207, .22);
+  /* Lavender glisten · the brand-intelligence sweep used in the chrome hex.
+     Kept as a token so any chrome treatment shares the exact same hue. */
+  --lavender-glisten:        #E8D5F3;
+  --lavender-glisten-wash:   rgba(196, 160, 240, .18);
+  --lavender-glisten-strong: rgba(196, 160, 240, .42);
+  --lavender-glisten-rail:   rgba(196, 160, 240, .20);
+
+  /* Surface tinting — picked up by Notice tag and Pondering-on eyebrow.
+     Default = Wonder. Overridden by [data-surface] on body for other pages. */
+  --surface-color:      #A87B26;                    /* honey-4 · Wonder */
+  --surface-color-soft: rgba(168, 123, 38, .08);
+  --surface-color-line: rgba(168, 123, 38, .26);
+  --surface-name:       'Wonder';
+
+  /* Pathway colors */
+  --c-guidance:  #5B4FCF;       /* Maggie */
+  --c-admin:     #2A3D7A;       /* Navy-sig */
+  --c-execution: #3DBDB4;       /* Teal */
+
+  /* Stone intent fills */
+  --stone-urgent:      #C8542A;       /* orange */
+  --stone-completion:  #261540;       /* solid plum */
+  --stone-exploration: transparent;   /* hollow plum */
+
+  /* Surfaces */
+  --paper:    #FFFFFF;
+  --paper-2:  #FAFAFB;
+  --paper-3:  #F6F5F8;
+  --bg-faint: #ECE8E1;
+
+  /* Type */
+  --t1: #0D1B2A;
+  --t2: #3D4F60;
+  --t3: #8A9AAB;
+  --t4: #B8C2CC;
+
+  /* Lines */
+  --line:        rgba(13, 27, 42, .07);
+  --line-strong: rgba(13, 27, 42, .12);
+
+  /* Fonts */
+  --f-serif: 'Fraunces', Georgia, serif;
+  --f-sans:  'DM Sans', sans-serif;
+  --f-mono:  'DM Mono', monospace;
+
+  /* Motion */
+  --spring: cubic-bezier(.2, .8, .2, 1);
+  --ease:   cubic-bezier(.4, 0, .2, 1);
+  --ease-arrive: cubic-bezier(.22, 1, .36, 1);
+  --settle: cubic-bezier(.34, 1.36, .64, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: var(--f-sans);
+  color: var(--t1);
+  background: var(--bg-faint);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ════════════════════════════════════════════════════════════
+   FAINT APP PAGE BEHIND · the active surface, dimmed under the vessel
+════════════════════════════════════════════════════════════ */
+.app-bg {
+  position: fixed; inset: 0;
+  padding: 56px 72px;
+  filter: saturate(.7) brightness(.97);
+  opacity: .42;
+  pointer-events: none; user-select: none;
+}
+.app-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 14px;
+}
+.app-title {
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: 52px;
+  letter-spacing: -.025em;
+  color: var(--t1);
+  line-height: 1.05;
+  margin-bottom: 6px;
+  max-width: 540px;
+}
+.app-title em { font-style: italic; color: var(--p600); font-weight: 400; }
+.app-sub {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 19px;
+  color: var(--t2);
+  max-width: 460px;
+  line-height: 1.5;
+}
+
+.scrim {
+  position: fixed; inset: 0;
+  background: rgba(13, 27, 42, .42);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 100;
+}
+
+/* ════════════════════════════════════════════════════════════
+   VESSEL FRAME · floated, purple border with orbiting glisten
+   PRESERVED FROM v5
+════════════════════════════════════════════════════════════ */
+.vessel-frame {
+  position: fixed;
+  top: 18px; right: 18px; bottom: 18px;
+  width: 62vw;
+  min-width: 720px;
+  max-width: 1100px;
+
+  padding: 4px;
+  border-radius: 24px;
+  z-index: 200;
+
+  /* Calm plum border — Bambee owns the motion in the chrome bar.
+     No conic-gradient, no orbit, no halo breath. Static frame, alive mark. */
+  background: #4A2E72;          /* plum-5 */
+
+  animation: vessel-arrive 540ms var(--settle) both;
+
+  filter:
+    drop-shadow(-30px 12px 64px rgba(13, 27, 42, .26))
+    drop-shadow(-6px 4px 14px rgba(13, 27, 42, .12));
+}
+
+.vessel {
+  width: 100%; height: 100%;
+  background: var(--paper);
+  border-radius: 20px;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+.vessel::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(110% 50% at 50% 0%, rgba(91, 79, 207, .025) 0%, transparent 60%),
+    radial-gradient(80% 40% at 0% 100%, rgba(91, 79, 207, .018) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+.vessel > * { position: relative; z-index: 1; }
+
+.vessel-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.vessel-scroll::-webkit-scrollbar { width: 7px; }
+.vessel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(13, 27, 42, .12);
+  border-radius: 4px;
+}
+.vessel-body {
+  padding: 28px 44px 44px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* ════════════════════════════════════════════════════════════
+   MASTHEAD · PRESERVED FROM v5
+════════════════════════════════════════════════════════════ */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.brand-eye {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+.brand-eye b { color: var(--p700); font-weight: 600; letter-spacing: .14em; }
+.brand-eye-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--maggie);
+  animation: pulseSoft 2.4s var(--ease) infinite;
+}
+.brand-context {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+
+/* ════════════════════════════════════════════════════════════
+   CONVERSATION LAYER · ChatGPT-feel · streams in above the bar
+════════════════════════════════════════════════════════════ */
+@keyframes blink {
+  0%, 50%   { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+@keyframes msgRise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.convo {
+  margin-bottom: 22px;
+  padding: 4px 4px 24px 4px;
+  border-bottom: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  /* Fixed shape — long replies scroll inside, page never grows */
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: auto;
+  position: relative;
+}
+.convo::-webkit-scrollbar { width: 5px; }
+.convo::-webkit-scrollbar-track { background: transparent; }
+.convo::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 3px;
+  transition: background 220ms ease;
+}
+.convo:hover::-webkit-scrollbar-thumb {
+  background: rgba(91, 79, 207, .28);
+}
+.convo { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.convo:hover { scrollbar-color: rgba(91, 79, 207, .28) transparent; }
+
+.convo-msg {
+  animation: msgRise 360ms var(--ease-arrive) both;
+}
+.convo-msg-user   { animation-delay: 0ms; }
+.convo-msg-ponder { animation-delay: 240ms; }
+
+.convo-msg-eye {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Keep the user-eyebrow (with the close X) pinned to the top while
+   long replies scroll inside the convo container. */
+.convo-msg-user .convo-msg-eye {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: linear-gradient(to bottom, var(--paper) 70%, rgba(255,255,255,0));
+  padding-top: 4px;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+
+/* Close X · sits at the right edge of user message eyebrow */
+.convo-close {
+  margin-left: auto;
+  width: 22px; height: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--t3);
+  transition: all 180ms var(--ease);
+  padding: 0;
+  flex-shrink: 0;
+}
+.convo-close:hover {
+  border-color: var(--p400);
+  color: var(--p700);
+  background: var(--maggie-soft);
+}
+.convo-close:active { transform: scale(.92); }
+
+/* ════════════════════════════════════════════════════════════
+   REST STATE · Ponder at calm
+   Shown after user closes context. Hidden by default.
+════════════════════════════════════════════════════════════ */
+.rest-state {
+  display: none;
+  text-align: center;
+  padding: 56px 0 80px;
+  opacity: 0;
+}
+.rest-state.is-visible {
+  display: block;
+  animation: restRise 520ms var(--ease-arrive) both;
+}
+@keyframes restRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.rest-mark {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--maggie);
+  margin: 0 auto 28px;
+  animation: pulseSoft 2.4s var(--ease) infinite;
+  box-shadow: 0 0 0 0 rgba(91, 79, 207, .35);
+}
+
+.rest-prompt {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: -.015em;
+  color: var(--t1);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+.rest-sub {
+  font-family: var(--f-sans);
+  font-size: 14px;
+  color: var(--t3);
+  line-height: 1.55;
+  margin-bottom: 32px;
+}
+
+.rest-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.rest-chip {
+  padding: 9px 16px;
+  border: 1px solid var(--line-strong);
+  background: white;
+  border-radius: 99px;
+  font-family: var(--f-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--t2);
+  cursor: pointer;
+  transition: all 200ms var(--ease);
+  letter-spacing: -.005em;
+}
+.rest-chip:hover {
+  border-color: var(--p400);
+  color: var(--p700);
+  background: var(--maggie-soft);
+  transform: translateY(-1px);
+}
+
+/* ════════════════════════════════════════════════════════════
+   CLOSE TRANSITION · convo + response fold away together
+════════════════════════════════════════════════════════════ */
+.convo, .response {
+  transition: opacity 320ms var(--ease), transform 320ms var(--ease);
+}
+.convo.is-closing,
+.response.is-closing {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+.convo.is-hidden,
+.response.is-hidden { display: none; }
+.convo-mark {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--maggie);
+  animation: pulseSoft 1.4s var(--ease) infinite;
+}
+.convo-msg.is-done .convo-mark { animation-play-state: paused; opacity: .55; }
+
+.convo-msg-user .convo-msg-text {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 19px;
+  color: var(--t3);
+  line-height: 1.5;
+  letter-spacing: -.005em;
+}
+.convo-msg-ponder .convo-msg-text {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 19.5px;
+  color: var(--t1);
+  line-height: 1.55;
+  letter-spacing: -.008em;
+  min-height: 30px; /* prevent collapse before streaming starts */
+}
+.convo-msg-ponder .convo-msg-text b {
+  color: var(--p800);
+  font-weight: 600;
+}
+.convo-msg-ponder .convo-msg-text em {
+  color: var(--p700);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.convo-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: var(--p700);
+  vertical-align: text-bottom;
+  margin-left: 3px;
+  margin-bottom: 1px;
+  animation: blink 1s steps(2) infinite;
+  transition: opacity 280ms var(--ease);
+}
+.convo-cursor.is-faded { opacity: 0; }
+
+/* Tiny demo toggle for testing scroll behavior with long replies */
+.demo-toggle {
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  background: white;
+  border-radius: 99px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--t3);
+  cursor: pointer;
+  transition: all 180ms var(--ease);
+}
+.demo-toggle:hover {
+  color: var(--p700);
+  border-color: var(--p400);
+  background: var(--maggie-soft);
+}
+
+/* ════════════════════════════════════════════════════════════
+   ASK HERO · PRESERVED FROM v5
+════════════════════════════════════════════════════════════ */
+.ask-hero { margin-bottom: 36px; }
+.ask-wrap {
+  position: relative;
+  background: white;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow:
+    0 1px 2px rgba(13, 27, 42, .03),
+    0 4px 12px rgba(91, 79, 207, .04);
+  transition: border-color 220ms var(--spring), box-shadow 220ms var(--spring);
+}
+.ask-wrap:focus-within {
+  border-color: var(--p400);
+  box-shadow:
+    0 0 0 4px rgba(91, 79, 207, .10),
+    0 6px 16px rgba(91, 79, 207, .12);
+}
+.ask-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 12%; right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--maggie-line) 30%,
+    var(--maggie) 50%,
+    var(--maggie-line) 70%,
+    transparent 100%);
+  opacity: .6;
+}
+.ask-input {
+  width: 100%;
+  border: none; outline: none; resize: none;
+  background: transparent;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 21px;
+  letter-spacing: -.012em;
+  color: var(--t1);
+  line-height: 1.4;
+  max-height: 160px;
+  overflow-y: auto;
+}
+.ask-input::placeholder { color: var(--t4); font-style: italic; }
+.ask-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding: 0 4px;
+}
+.ask-hint {
+  display: flex; align-items: center; gap: 4px;
+  font-family: var(--f-mono); font-size: 10px;
+  color: var(--t3);
+}
+.kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: white;
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  color: var(--t2);
+  font-weight: 500;
+}
+.ask-scope {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+.ask-scope b { color: var(--p700); font-weight: 600; }
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSE EYE · PRESERVED
+════════════════════════════════════════════════════════════ */
+.response-eye {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 22px;
+  flex-wrap: nowrap;
+}
+.response-eye > span:last-child {
+  flex-shrink: 0;
+  font-size: 9.5px;
+}
+.response-eye-line { flex: 1; height: 1px; background: var(--line); min-width: 24px; }
+
+/* ════════════════════════════════════════════════════════════
+   LIFT CARD BASE · flat solid · no gradient · drop-shadow lift
+   PRESERVED FROM v5
+════════════════════════════════════════════════════════════ */
+.lift {
+  background: var(--paper);
+  border-radius: 16px;
+  position: relative;
+  border: 1px solid rgba(13, 27, 42, .06);
+  box-shadow:
+    0 1px 2px rgba(40, 21, 64, .04),
+    0 4px 10px rgba(40, 21, 64, .04),
+    0 12px 22px rgba(91, 79, 207, .05);
+  transition:
+    transform 360ms var(--spring),
+    box-shadow 360ms var(--spring);
+  opacity: 0;
+  animation: cardLanding 360ms var(--ease-arrive) both;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 3px rgba(40, 21, 64, .05),
+    0 6px 14px rgba(40, 21, 64, .05),
+    0 18px 30px rgba(91, 79, 207, .08);
+}
+
+/* HC-10 Motion cascade · positions land in waves */
+.notice         { animation-delay: 0ms; }
+.reading        { animation-delay: 60ms; }
+.pondering      { animation-delay: 120ms; }
+.pathways-block { animation-delay: 240ms; }
+
+.response > * + * { margin-top: 22px; }
+
+/* ════════════════════════════════════════════════════════════
+   PROVENANCE LABEL · shared by Reading and Pondering
+════════════════════════════════════════════════════════════ */
+.provenance {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 9.5px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--p700);
+  margin-bottom: 18px;
+}
+.provenance::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--maggie);
+}
+.provenance .sep { color: var(--t4); margin: 0 2px; }
+.provenance .meta { color: var(--t3); font-weight: 500; letter-spacing: .14em; }
+
+/* ════════════════════════════════════════════════════════════
+   BAMBEE CHROME BAR · vessel-top sticky
+   Per Bambee Chrome Geometry Spec v1.0 — plum-3 bar, hex mark
+   with heartbeat + shimmer, wordmark in plum-5. The ONE point
+   of brand intelligence in the vessel — no other movement
+   competes inside this bar.
+════════════════════════════════════════════════════════════ */
+@keyframes bambee-heartbeat {
+  0%, 100% { transform: scale(1); }
+  5%   { transform: scale(1.025); }
+  10%  { transform: scale(1); }
+  15%  { transform: scale(1.015); }
+  20%  { transform: scale(1); }
+}
+@keyframes bambee-shimmer {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(50%); }
+}
+
+.bambee-chrome {
+  /* sibling above .vessel-scroll · always visible, never scrolls */
+  position: relative;
+  z-index: 50;
+  width: 100%;
+  height: 48px;
+  background: #261540;          /* plum-3 — canonical chrome */
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+.bambee-chrome::after {
+  /* hairline beneath, lavender at low opacity — per chrome spec */
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--lavender-glisten-rail);
+}
+
+.bambee-mark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.bambee-hex {
+  width: 22px;
+  height: 22px;
+  position: relative;
+  background: #4A2E72;          /* plum-5 — hex fill */
+  clip-path: polygon(50% 7%, 90% 30%, 90% 70%, 50% 93%, 10% 70%, 10% 30%);
+  overflow: hidden;
+  animation: bambee-heartbeat 3.2s ease-in-out infinite;
+  transform-origin: center;
+}
+.bambee-hex::before {
+  /* static lavender wash — gives the hex depth */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg,
+    transparent 38%,
+    var(--lavender-glisten-wash) 50%,
+    transparent 62%);
+  pointer-events: none;
+  z-index: 1;
+}
+.bambee-hex::after {
+  /* the intelligence-glisten — the singular sweep that lives on Bambee */
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -50%;
+  width: 200%;
+  background: linear-gradient(110deg,
+    transparent 42%,
+    var(--lavender-glisten-strong) 50%,
+    transparent 58%);
+  animation: bambee-shimmer 5s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+.bambee-wordmark {
+  font-family: var(--f-sans);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: #4A2E72;               /* plum-5 — wordmark */
+}
+@media (prefers-reduced-motion: reduce) {
+  .bambee-hex { animation: none; }
+  .bambee-hex::after { animation: none; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   PER-SURFACE COLOR OVERRIDES
+   Wonder = honey · Coverage = sky · Assembly = mint.
+   The data-surface attribute on body picks the variable set.
+════════════════════════════════════════════════════════════ */
+body[data-surface="coverage"] {
+  --surface-color:      #3A6B92;                    /* sky-4 · Coverage */
+  --surface-color-soft: rgba(58, 107, 146, .08);
+  --surface-color-line: rgba(58, 107, 146, .26);
+  --surface-name:       'Coverage';
+}
+body[data-surface="assembly"] {
+  --surface-color:      #3D8362;                    /* mint-4 · Assembly */
+  --surface-color-soft: rgba(61, 131, 98, .08);
+  --surface-color-line: rgba(61, 131, 98, .26);
+  --surface-name:       'Assembly';
+}
+
+/* ════════════════════════════════════════════════════════════
+   PONDERING-ON EYEBROW · sits in the response-eye
+   Two-tone with sheen: "Pondering on" in plum, surface name in
+   surface color. Each piece gets its own sheen, slightly offset
+   so the sweep reads as continuous across both.
+════════════════════════════════════════════════════════════ */
+.po-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.po-pre, .po-surface {
+  /* shimmer removed · brand-intelligence motion now lives only in the Bambee chrome mark */
+  background: none;
+  -webkit-text-fill-color: initial;
+  color: var(--p700);
+}
+.po-pre {
+  color: var(--p700);
+}
+.po-surface {
+  font-weight: 600;
+  letter-spacing: .22em;
+  color: var(--surface-color);
+}
+
+/* ════════════════════════════════════════════════════════════
+   POSITION 01 · NOTICE  · PRESERVED with structured tag
+════════════════════════════════════════════════════════════ */
+.notice { padding: 28px 32px 28px; }
+.notice-tag {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px;
+}
+.notice-tag-text {
+  font-family: var(--f-mono);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--surface-color);
+  display: flex; align-items: center; gap: 9px;
+  position: relative;
+  padding: 5px 13px 5px 11px;
+  border-radius: 99px;
+  background: var(--surface-color-soft);
+  border: 1px solid var(--surface-color-line);
+  isolation: isolate;
+}
+.notice-tag-text::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--surface-color);
+}
+/* Sheen sweep across the Notice eyebrow — runs once on landing as a
+   surface-marker, then settles. The Bambee chrome hex remains the only
+   continuous brand-intelligence motion in the vessel. */
+.notice-tag-text::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg,
+    transparent 38%,
+    rgba(255, 255, 255, .55) 50%,
+    transparent 62%);
+  background-size: 220% 100%;
+  background-position: 200% 0;
+  animation: notice-tag-sheen 2.2s ease-out 1.4s 1 forwards;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+@keyframes notice-tag-sheen {
+  from { background-position: 200% 0; }
+  to   { background-position: -100% 0; }
+}
+.notice-tag-meta {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+.notice-statement {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 34px;
+  letter-spacing: -.024em;
+  color: var(--t1);
+  line-height: 1.16;
+  margin-bottom: 14px;
+}
+.notice-statement.is-generating {
+  background: linear-gradient(90deg,
+    var(--t1) 0%, var(--t1) 35%,
+    var(--p400) 50%,
+    var(--t1) 65%, var(--t1) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sheen 2.4s var(--ease) 1 forwards;
+}
+.notice-sub {
+  font-family: var(--f-sans);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--t2);
+  line-height: 1.6;
+}
+.notice-sub b { color: var(--t1); font-weight: 600; }
+
+/* ════════════════════════════════════════════════════════════
+   POSITION 02 · THE READING · §I Reading · §II Stance · §III Standing
+════════════════════════════════════════════════════════════ */
+.reading { padding: 28px 32px 30px; }
+
+.reading-section { padding-top: 22px; }
+.reading-section + .reading-section { border-top: 1px solid var(--line); margin-top: 4px; }
+
+.rs-head {
+  display: flex; align-items: baseline; gap: 14px;
+  margin-bottom: 14px;
+}
+.rs-mark {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--p700);
+  flex-shrink: 0;
+}
+.rs-title {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 25px;
+  letter-spacing: -.018em;
+  color: var(--t1);
+  line-height: 1.22;
+}
+.rs-title em { color: var(--p700); font-style: italic; font-weight: 500; }
+.rs-gloss {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 10px;
+  padding-left: 36px;
+}
+
+.rs-prose {
+  font-family: var(--f-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--t2);
+  padding-left: 36px;
+}
+.rs-prose p + p { margin-top: 12px; }
+.rs-prose b { color: var(--t1); font-weight: 600; }
+
+/* Stance — italic broken-out lines */
+.stance-lines {
+  padding-left: 36px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.stance-line {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--t2);
+  letter-spacing: -.005em;
+}
+.stance-line b {
+  font-style: normal;
+  font-family: var(--f-sans);
+  font-weight: 600;
+  color: var(--t1);
+}
+
+/* Standing — italic comparator lines */
+.standing-lines {
+  padding-left: 36px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.standing-line {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+.standing-line .ref {
+  font-family: var(--f-mono);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 9.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--p700);
+  margin-right: 8px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   POSITION 03 · PONDERING · 2px maggie top stripe + 3 sub-sections
+════════════════════════════════════════════════════════════ */
+.pondering {
+  padding: 28px 32px 32px;
+  position: relative;
+}
+.pondering::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 32px; right: 32px;
+  height: 2px;
+  background: var(--maggie);
+  border-radius: 0 0 2px 2px;
+}
+
+.pond-blurb {
+  font-family: var(--f-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--t3);
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+.pond-opener {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--t2);
+  margin-bottom: 28px;
+}
+
+.pond-section { margin-top: 34px; }
+.pond-section:first-of-type { margin-top: 0; }
+
+.pond-subhead {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-bottom: 14px;
+}
+.pond-subhead-mark {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: .22em;
+  color: var(--p700);
+}
+.pond-subhead-title {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: -.012em;
+  color: var(--t1);
+}
+.pond-subhead-title em {
+  font-style: italic;
+  color: var(--p600);
+  font-weight: 400;
+  font-size: 15px;
+  margin-left: 8px;
+}
+
+/* §I · Fact Pattern · vertical timeline · 3 glyph kinds */
+.facts {
+  position: relative;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+  margin-left: 8px;
+}
+.fact-row {
+  display: grid;
+  grid-template-columns: 28px 70px 1fr auto;
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 0;
+  position: relative;
+  opacity: 0;
+  animation: signalEmerge 400ms var(--ease-arrive) both;
+  /* delay = base + (index * step) — scales to any number of rows */
+  animation-delay: calc(200ms + 40ms * var(--i, 0));
+}
+.fact-row + .fact-row { border-top: 1px solid var(--line); }
+
+/* Glyph kinds */
+.fact-glyph {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  margin-left: -23px;       /* sit on the timeline rail */
+  background: var(--paper); /* ensure it punches the rail */
+  position: relative;
+}
+.fact-glyph::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50%;
+}
+.fact-glyph.deterministic::before { background: var(--p800); }
+.fact-glyph.interpretive::before  {
+  background: transparent;
+  border: 1.5px solid var(--p500);
+}
+.fact-glyph.corpus::before        { background: var(--p300); }
+
+.fact-when {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--p700);
+}
+.fact-text {
+  font-family: var(--f-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--t2);
+}
+.fact-text b { color: var(--t1); font-weight: 600; }
+.fact-text em { font-style: italic; color: var(--t1); }
+.fact-source {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--t3);
+  white-space: nowrap;
+}
+
+/* §II · Trajectory · bar chart with line overlay */
+.trajectory-chart {
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px 18px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.tc-title {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 14px;
+}
+.tc-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-items: end;
+  height: 180px;
+  position: relative;
+  padding-bottom: 26px;
+}
+.tc-bar {
+  position: relative;
+  height: 100%;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+.tc-bar-fill {
+  width: 100%;
+  background: var(--p300);
+  border-radius: 4px 4px 0 0;
+  transition: background 200ms var(--ease);
+}
+.tc-bar.peak .tc-bar-fill {
+  background: var(--p700);
+}
+.tc-bar-pct {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--t2);
+  background: var(--paper);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+  margin-bottom: 4px;
+}
+.tc-bar.peak .tc-bar-pct {
+  color: var(--p800);
+  border-color: var(--p400);
+  font-weight: 600;
+}
+.tc-bar.peak .tc-bar-pct::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1.5px solid var(--p500);
+  border-radius: 7px;
+  opacity: .4;
+  pointer-events: none;
+}
+.tc-bar-lbl {
+  position: absolute;
+  bottom: 0;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--t3);
+  text-align: center;
+  width: 100%;
+  line-height: 1.3;
+}
+
+.tc-overlay-label {
+  position: absolute;
+  top: 22px; right: 24px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--p600);
+  padding: 2px 6px;
+}
+
+/* Trajectory commentary quotes */
+.tc-quotes {
+  display: flex; flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.tc-quote {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--maggie-line);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+.tc-quote-eye {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 4px;
+}
+.tc-quote-eye b { color: var(--p700); font-weight: 600; }
+.tc-quote-text {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--t1);
+}
+
+/* §III · Branches · 3 probability bars */
+.branches { display: flex; flex-direction: column; gap: 14px; }
+.branch {
+  display: grid;
+  grid-template-columns: 150px 1fr 60px;
+  gap: 14px;
+  align-items: center;
+}
+.branch-name {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--t1);
+  letter-spacing: -.005em;
+}
+.branch-bar {
+  height: 8px;
+  background: var(--paper-3);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.branch-bar-fill {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  background: var(--p500);
+  border-radius: 4px;
+}
+.branch.b1 .branch-bar-fill { background: var(--p700); }
+.branch.b2 .branch-bar-fill { background: var(--p500); }
+.branch.b3 .branch-bar-fill { background: var(--p400); }
+.branch-pct {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--t1);
+  text-align: right;
+}
+.branch-statement {
+  grid-column: 1 / -1;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--t2);
+  margin-top: -6px;
+  padding-left: 164px;
+}
+
+/* "What we take from this" voice note */
+.voice-note {
+  margin-top: 18px;
+  padding: 14px 18px 14px 18px;
+  background: var(--maggie-soft);
+  border: 1px solid var(--maggie-line);
+  border-left: 2px solid var(--maggie);
+  border-radius: 8px;
+}
+.voice-note-eye {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 9px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--p700);
+  margin-bottom: 8px;
+}
+.voice-note-eye::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--maggie);
+}
+.voice-note-text {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--t1);
+}
+.voice-note-text b { font-weight: 500; font-style: normal; color: var(--p800); }
+
+/* ════════════════════════════════════════════════════════════
+   POSITION 04 · PATHWAYS · SUPPORT · ACTIONS
+════════════════════════════════════════════════════════════ */
+.pathways-block { padding: 28px 32px 28px; }
+
+.psa-opener {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--t2);
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.psa-subhead {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.psa-subhead::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.psa-subhead em {
+  color: var(--p700);
+  font-style: italic;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 11.5px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.psa-stack {
+  display: flex; flex-direction: column; gap: 10px;
+  --stack-base: 440ms;
+}
+.psa-stack > * {
+  opacity: 0;
+  animation: signalEmerge 400ms var(--ease-arrive) both;
+  animation-delay: calc(var(--stack-base) + 60ms * var(--i, 0));
+}
+
+/* Pathway / Support card chassis */
+.pcard {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  gap: 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  transition: border-color 240ms var(--ease), background 240ms var(--ease);
+}
+.pcard:hover {
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+}
+.pcard.execution {
+  border-color: rgba(61, 189, 180, .35);
+}
+.pcard.execution:hover { border-color: rgba(61, 189, 180, .55); }
+
+.pc-eye {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 9.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 8px;
+}
+.pc-eye-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.pc-eye-dot.guidance  { background: var(--c-guidance); }
+.pc-eye-dot.admin     { background: var(--c-admin); }
+.pc-eye-dot.execution { background: var(--c-execution); }
+.pc-eye b { color: var(--t2); font-weight: 600; }
+
+.pc-title {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 26px;
+  letter-spacing: -.015em;
+  color: var(--t1);
+  line-height: 1.18;
+  margin-bottom: 10px;
+}
+.pc-body {
+  font-family: var(--f-sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--t2);
+}
+
+.pc-rail {
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+.pc-meta { display: flex; flex-direction: column; gap: 8px; }
+.pc-meta-row {
+  display: flex; flex-direction: column; gap: 1px;
+}
+.pc-meta-lbl {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+.pc-meta-val {
+  font-family: var(--f-sans);
+  font-weight: 600;
+  font-size: 11.5px;
+  color: var(--t1);
+}
+
+/* ════════════════════════════════════════════════════════════
+   STONE CTAs · 6px radius, no shadow, no gradient, hover-revealed
+════════════════════════════════════════════════════════════ */
+.stone-slot {
+  height: 40px;
+  position: relative;
+}
+.stone {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-family: var(--f-sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -.005em;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+  transition:
+    background 320ms var(--ease),
+    color 320ms var(--ease),
+    border-color 320ms var(--ease),
+    opacity 320ms var(--ease),
+    transform 320ms var(--ease);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+}
+.pcard:hover .stone,
+.pcard:focus-within .stone,
+.acard:hover .stone,
+.acard:focus-within .stone,
+.stone:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.stone:focus-visible {
+  outline: 2px solid var(--p400);
+  outline-offset: 3px;
+}
+.stone:active { transition: background 80ms linear, color 80ms linear; }
+.stone-arrow {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 16px;
+  transition: transform 320ms var(--ease);
+}
+.stone:hover .stone-arrow { transform: translateX(3px); }
+
+/* Three intent fills */
+.stone.urgent {
+  background: var(--stone-urgent);
+  color: white;
+  border-color: var(--stone-urgent);
+}
+.stone.completion {
+  background: var(--stone-completion);
+  color: white;
+  border-color: var(--stone-completion);
+}
+.stone.exploration {
+  background: transparent;
+  color: var(--stone-completion);
+  border-color: var(--stone-completion);
+}
+
+/* Seam between Pathways and Support */
+.psa-seam {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--p800);
+  text-align: center;
+  padding: 22px 0 14px;
+  letter-spacing: -.005em;
+}
+.psa-seam em { color: var(--p700); }
+
+/* Support card (uses .pcard.support) */
+.pcard.support .pc-eye-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--p700) 0%, var(--p400) 100%);
+  color: white;
+  font-family: var(--f-sans);
+  font-weight: 600;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.pcard.support .pc-eye-avatar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: #4CC38A;
+  border: 2px solid white;
+}
+.pcard.support {
+  grid-template-columns: 44px 1fr 230px;
+  gap: 16px;
+}
+.pcard.support .pc-name {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--t1);
+  letter-spacing: -.01em;
+  margin-bottom: 2px;
+}
+.pcard.support .pc-role {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--p700);
+  margin-bottom: 8px;
+}
+.pcard.support .pc-body em {
+  font-style: italic;
+  color: var(--t1);
+}
+.pcard.support .pc-cert-lbl {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 8px;
+}
+.pcard.support .pc-tags {
+  display: flex; flex-wrap: wrap; gap: 4px 6px;
+}
+.pcard.support .pc-tag {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--p700);
+  background: var(--maggie-soft);
+  padding: 3px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--maggie-line);
+}
+
+/* "Or none" closer */
+.psa-closer {
+  text-align: center;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14.5px;
+  color: var(--t3);
+  padding: 22px 0 6px;
+}
+.psa-closer em {
+  color: var(--p700);
+  font-weight: 400;
+}
+
+/* §III · Actions · 2x2 grid, half-size cards */
+.psa-actions-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 26px 0 22px;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.acard {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex; flex-direction: column;
+  transition: border-color 240ms var(--ease), background 240ms var(--ease);
+  opacity: 0;
+  animation: signalEmerge 400ms var(--ease-arrive) both;
+}
+.acard:nth-child(1) { animation-delay: 760ms; }
+.acard:nth-child(2) { animation-delay: 800ms; }
+.acard:nth-child(3) { animation-delay: 840ms; }
+.acard:nth-child(4) { animation-delay: 880ms; }
+.acard:hover {
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+}
+.ac-eye {
+  display: flex; align-items: center; gap: 7px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 8px;
+}
+.ac-eye-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+}
+.ac-eye-dot.maggie    { background: var(--c-guidance); }
+.ac-eye-dot.navy      { background: var(--c-admin); }
+.ac-eye-dot.teal      { background: var(--c-execution); }
+.ac-eye-dot.plum      { background: var(--p800); }
+.ac-title {
+  font-family: var(--f-sans);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--t1);
+  line-height: 1.3;
+  margin-bottom: 6px;
+  letter-spacing: -.005em;
+}
+.ac-body {
+  font-family: var(--f-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--t2);
+  margin-bottom: 10px;
+  flex: 1;
+}
+.ac-meta {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 10px;
+}
+.ac-stone-slot { height: 36px; position: relative; }
+.acard .stone {
+  font-size: 12px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   TIME LENS · PRESERVED
+════════════════════════════════════════════════════════════ */
+.time-lens {
+  margin-top: 24px;
+  padding: 16px 18px;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  animation: cardLanding 360ms var(--ease-arrive) 960ms both;
+}
+.time-lens-eye {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--t3);
+  white-space: nowrap;
+}
+.time-lens-eye em {
+  font-style: italic;
+  font-family: var(--f-serif);
+  font-size: 11px;
+  color: var(--t2);
+  letter-spacing: .02em;
+  text-transform: none;
+  margin-left: 6px;
+}
+.time-lens-strip {
+  display: flex; gap: 4px;
+  background: white;
+  padding: 4px;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+}
+.tf-cell {
+  padding: 7px 16px;
+  border: none; background: transparent;
+  border-radius: 100px;
+  font-family: var(--f-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--t3);
+  cursor: pointer;
+  transition: all 200ms var(--ease);
+}
+.tf-cell:hover { color: var(--p700); }
+.tf-cell.active {
+  background: var(--p700);
+  color: white;
+}
+
+/* ════════════════════════════════════════════════════════════
+   POSITION 05 · CODA · the exhale · lands last (~1100ms)
+   One italic sentence. Smallest element. Plum hairline above.
+════════════════════════════════════════════════════════════ */
+.coda {
+  margin-top: 56px;
+  padding: 0 0 20px;
+  text-align: center;
+  opacity: 0;
+  animation: cardLanding 480ms var(--ease-arrive) 1100ms both;
+}
+.coda::before {
+  content: '';
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--p500);
+  opacity: .4;
+  margin: 0 auto 22px;
+}
+.coda-text {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--p800);
+  line-height: 1.5;
+  letter-spacing: -.005em;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ════════════════════════════════════════════════════════════
+   MOBILE
+════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .vessel-frame {
+    top: 10px; right: 10px; bottom: 10px; left: 10px;
+    width: auto; min-width: 0; max-width: none;
+  }
+  .vessel-body { padding: 22px 22px 32px; }
+  .notice, .reading, .pondering, .pathways-block { padding: 22px 20px; }
+  .notice-statement { font-size: 23px; }
+  .rs-prose, .stance-lines, .standing-lines { padding-left: 0; }
+  .rs-gloss { padding-left: 0; }
+  .pcard { grid-template-columns: 1fr; gap: 14px; }
+  .pcard.support { grid-template-columns: 44px 1fr; }
+  .pcard.support .pc-rail { grid-column: 1 / -1; border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 14px; }
+  .pc-rail { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 14px; }
+  .actions-grid { grid-template-columns: 1fr; }
+  .stone { opacity: 1; transform: none; pointer-events: auto; } /* mobile: always visible */
+  .branch { grid-template-columns: 110px 1fr 50px; }
+  .branch-statement { padding-left: 124px; }
+  .fact-row { grid-template-columns: 18px 56px 1fr; }
+  .fact-source { display: none; }
+  .app-bg { padding: 28px; }
+}
+
+</style>
+</head>
+<body data-surface="wonder">
+
+<!-- ════════════ FAINT APP PAGE BEHIND ════════════ -->
+<div class="app-bg">
+  <div class="app-eyebrow">Wonder · Pacific Mechanics</div>
+  <div class="app-title">Today, <em>across the company.</em></div>
+  <div class="app-sub">A few things are moving. The signs around Maria are the kind that get worse if you don't catch them.</div>
+</div>
+
+<div class="scrim"></div>
+
+<!-- ════════════ VESSEL ════════════ -->
+<div class="vessel-frame">
+  <div class="vessel">
+
+    <!-- BAMBEE CHROME · the silent signature, intelligence-glisten on the hex -->
+    <div class="bambee-chrome">
+      <div class="bambee-mark">
+        <div class="bambee-hex" aria-hidden="true"></div>
+        <span class="bambee-wordmark">bambee</span>
+      </div>
+    </div>
+
+    <div class="vessel-scroll">
+      <div class="vessel-body">
+
+        <!-- MASTHEAD -->
+        <header class="masthead">
+          <div class="brand-eye">
+            <span class="brand-eye-dot" aria-hidden="true"></span>
+            Innersight · now
+          </div>
+          <div class="brand-context">Pacific Mechanics · Wonder</div>
+        </header>
+
+        <!-- ════════════════════════════════════════════════════
+             CONVERSATION · the chat-like layer
+             Last question + streaming brief reply, above the bar
+        ════════════════════════════════════════════════════ -->
+        <section class="convo">
+          <div class="convo-msg convo-msg-user">
+            <div class="convo-msg-eye">
+              <span>You asked · 2 sec ago</span>
+              <button class="convo-close" id="convoClose" type="button" aria-label="Close this context">
+                <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M2 2l8 8M10 2l-8 8"/>
+                </svg>
+              </button>
+            </div>
+            <p class="convo-msg-text">Is anyone on my team about to quit?</p>
+          </div>
+          <div class="convo-msg convo-msg-ponder">
+            <div class="convo-msg-eye">
+              <span class="convo-mark" aria-hidden="true"></span>
+              <span>Responding</span>
+              <button id="demoToggle" class="demo-toggle" type="button" title="Replay with a long reply to test scroll behavior">replay · long</button>
+            </div>
+            <p class="convo-msg-text"><span id="streamTarget"></span><span class="convo-cursor" id="streamCursor"></span></p>
+          </div>
+        </section>
+
+        <!-- ASK HERO -->
+        <div class="ask-hero">
+          <div class="ask-wrap">
+            <textarea class="ask-input" rows="1" placeholder="Ask Bambee anything about Pacific Mechanics."></textarea>
+          </div>
+          <div class="ask-meta">
+            <div class="ask-hint">
+              <span class="kbd">⌘</span><span class="kbd">K</span>
+              <span style="margin-left:6px;">from anywhere on the platform</span>
+            </div>
+            <div class="ask-scope">Scope · <b>Company-wide</b></div>
+          </div>
+        </div>
+
+        <!-- ════════════════════════════════════════════════════
+             REST STATE · Ponder at calm · revealed when context closes
+        ════════════════════════════════════════════════════ -->
+        <section class="rest-state" id="restState" aria-hidden="true">
+          <div class="rest-mark" aria-hidden="true"></div>
+          <p class="rest-prompt">Anything on your mind?</p>
+          <p class="rest-sub">Bambee is listening — ask the question you were already going to ask.</p>
+          <div class="rest-suggestions">
+            <button class="rest-chip" type="button">How is the team feeling this week?</button>
+            <button class="rest-chip" type="button">Where are we behind on hiring?</button>
+            <button class="rest-chip" type="button">What changed in the last 30 days?</button>
+          </div>
+        </section>
+
+        <!-- RESPONSE -->
+        <div class="response">
+
+          <div class="response-eye">
+            <span class="po-eyebrow">
+              <span class="po-pre">Pondering on</span><span class="po-surface">Wonder</span>
+            </span>
+            <span class="response-eye-line"></span>
+            <span>The Read · five positions · synthesized 2 minutes ago</span>
+          </div>
+
+          <!-- ════════════ POSITION 01 · NOTICE ════════════ -->
+          <div class="lift notice">
+            <div class="notice-tag">
+              <div class="notice-tag-text">Wonder Notice</div>
+              <div class="notice-tag-meta">6 signals · 4 sources</div>
+            </div>
+            <p class="notice-statement is-generating">
+              Maria Rodriguez is showing the early shape of someone who's preparing to leave.
+            </p>
+            <p class="notice-sub">
+              Resignation risk has moved from <b>22%</b> to <b>47%</b> over the past three weeks. The rate of change is what's notable here, not the absolute number.
+            </p>
+          </div>
+
+          <!-- ════════════ POSITION 02 · THE READING ════════════ -->
+          <div class="lift reading">
+
+            <div class="provenance">
+              <span>The Reading</span>
+              <span class="sep">·</span>
+              <span class="meta">3 min read</span>
+              <span class="sep">·</span>
+              <span class="meta">we-voice · no prescription</span>
+            </div>
+
+            <!-- §I Reading -->
+            <div class="reading-section">
+              <div class="rs-head">
+                <span class="rs-mark">§ I</span>
+                <h3 class="rs-title">Reading. <em>What we see.</em></h3>
+              </div>
+              <div class="rs-gloss">Movement 1 · what we lose · Movement 2 · the building blocks · Movement 3 · how it radiates</div>
+              <div class="rs-prose">
+                <p>We've had Maria for four years. <b>If we lose her, we lose two things at once</b> — the relationship she's built with our most consequential client, and the body of judgment she carries about how that account actually works.</p>
+                <p>Reading her against the four building blocks: her <b>condition</b> has dimmed. Her <b>behavior</b> has narrowed — she's still showing up, but she's not reaching out. Her <b>conduct</b> remains intact; the work is still good. Her <b>alignment</b> is the part that's softened most — small distances opening between what she says and what the team feels from her.</p>
+                <p>And when one person on a team this size softens, <b>the others feel it before they can name it.</b> What's a Maria-shaped situation today is already a team-shaped situation underneath.</p>
+              </div>
+            </div>
+
+            <!-- §II Stance -->
+            <div class="reading-section">
+              <div class="rs-head">
+                <span class="rs-mark">§ II</span>
+                <h3 class="rs-title">Stance. <em>What we think.</em></h3>
+              </div>
+              <div class="rs-gloss">Three lines · each one named as opinion · each one bolded on a key phrase</div>
+              <div class="stance-lines">
+                <p class="stance-line">What looks like Maria's situation is <b>already a team-shaped situation.</b></p>
+                <p class="stance-line">The pattern is the kind that <b>resolves quietly if addressed in two weeks.</b></p>
+                <p class="stance-line">The signal is the <b>rate of change</b>, not the absolute number.</p>
+              </div>
+            </div>
+
+            <!-- §III Standing -->
+            <div class="reading-section">
+              <div class="rs-head">
+                <span class="rs-mark">§ III</span>
+                <h3 class="rs-title">Standing. <em>What's true.</em></h3>
+              </div>
+              <div class="rs-gloss">Three comparator facts · what is, not what we think</div>
+              <div class="standing-lines">
+                <p class="standing-line"><span class="ref">Two-year baseline</span>this is the first inflection downward.</p>
+                <p class="standing-line"><span class="ref">Corpus</span>the pattern sits inside the early window, not the late one.</p>
+                <p class="standing-line"><span class="ref">Maria's tenure</span>her own usual habits started slipping three weeks ago.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ════════════ POSITION 03 · PONDERING ════════════ -->
+          <div class="lift pondering">
+
+            <div class="provenance">
+              <span>Pondering</span>
+              <span class="sep">·</span>
+              <span class="meta">4 min</span>
+              <span class="sep">·</span>
+              <span class="meta">evidence + futures</span>
+            </div>
+            <p class="pond-blurb">The evidence behind our take, plus what could happen next. The specific things that led us here, where the numbers point, and three different ways this could play out from here.</p>
+            <p class="pond-opener">We've given you what we think is happening with Maria. <em>Now let's ponder some scenarios in various conditions so you can think about what to do next.</em></p>
+
+            <!-- §I · Fact Pattern -->
+            <div class="pond-section">
+              <div class="pond-subhead">
+                <span class="pond-subhead-mark">§ I · Fact Pattern</span>
+                <span class="pond-subhead-title">The receipts. <em>solid · hollow · soft = three kinds of fact</em></span>
+              </div>
+
+              <div class="facts">
+                <div class="fact-row" style="--i:0">
+                  <span class="fact-glyph deterministic" aria-hidden="true"></span>
+                  <span class="fact-when">04.08</span>
+                  <span class="fact-text">Declined this morning's 1:1. <b>First miss in 14 months.</b></span>
+                  <span class="fact-source">Calendar</span>
+                </div>
+                <div class="fact-row" style="--i:1">
+                  <span class="fact-glyph interpretive" aria-hidden="true"></span>
+                  <span class="fact-when">04.16</span>
+                  <span class="fact-text">Mood read softened across the last three weeks; <em>the warmth is the part that's gone.</em></span>
+                  <span class="fact-source">Wonder · Mood</span>
+                </div>
+                <div class="fact-row" style="--i:2">
+                  <span class="fact-glyph deterministic" aria-hidden="true"></span>
+                  <span class="fact-when">04.16</span>
+                  <span class="fact-text">Updated LinkedIn headline. Removed <b>"@ Pacific Mechanics."</b></span>
+                  <span class="fact-source">External</span>
+                </div>
+                <div class="fact-row" style="--i:3">
+                  <span class="fact-glyph interpretive" aria-hidden="true"></span>
+                  <span class="fact-when">04.21</span>
+                  <span class="fact-text">Engagement score dropped <b>14 points</b> across messaging signals.</span>
+                  <span class="fact-source">Wonder</span>
+                </div>
+                <div class="fact-row" style="--i:4">
+                  <span class="fact-glyph deterministic" aria-hidden="true"></span>
+                  <span class="fact-when">04.24</span>
+                  <span class="fact-text">PTO request for <b>three days</b>, no destination noted.</span>
+                  <span class="fact-source">HRIS</span>
+                </div>
+                <div class="fact-row" style="--i:5">
+                  <span class="fact-glyph corpus" aria-hidden="true"></span>
+                  <span class="fact-when">corpus</span>
+                  <span class="fact-text"><b>1,800 prior cases</b> with this signal combination resolved when addressed in 14 days.</span>
+                  <span class="fact-source">Bright corpus</span>
+                </div>
+              </div>
+
+              <div class="voice-note">
+                <div class="voice-note-eye">What we take from this</div>
+                <p class="voice-note-text">We've seen this exact shape before, and it usually gets worse — but here it's still early enough that <b>one honest conversation can change the answer.</b></p>
+              </div>
+            </div>
+
+            <!-- §II · Trajectory -->
+            <div class="pond-section">
+              <div class="pond-subhead">
+                <span class="pond-subhead-mark">§ II · Trajectory</span>
+                <span class="pond-subhead-title">Where the data points. <em>peak circled · driver overlaid</em></span>
+              </div>
+
+              <div class="trajectory-chart">
+                <div class="tc-title">Forward outcome distribution · 90-day window</div>
+                <div class="tc-bars">
+                  <div class="tc-bar"><span class="tc-bar-pct">12%</span><div class="tc-bar-fill" style="height:25%"></div><span class="tc-bar-lbl">Stays<br>stabilizes</span></div>
+                  <div class="tc-bar"><span class="tc-bar-pct">19%</span><div class="tc-bar-fill" style="height:40%"></div><span class="tc-bar-lbl">Stays<br>disengaged</span></div>
+                  <div class="tc-bar peak"><span class="tc-bar-pct">38%</span><div class="tc-bar-fill" style="height:80%"></div><span class="tc-bar-lbl">Leaves<br>within 30</span></div>
+                  <div class="tc-bar"><span class="tc-bar-pct">22%</span><div class="tc-bar-fill" style="height:46%"></div><span class="tc-bar-lbl">Leaves<br>within 60</span></div>
+                  <div class="tc-bar"><span class="tc-bar-pct">9%</span><div class="tc-bar-fill" style="height:19%"></div><span class="tc-bar-lbl">Leaves<br>within 90</span></div>
+                </div>
+                <span class="tc-overlay-label">Mood · driver</span>
+              </div>
+
+              <div class="tc-quotes">
+                <div class="tc-quote">
+                  <div class="tc-quote-eye"><b>Said to a peer · 04.18</b> — overheard in retro</div>
+                  <div class="tc-quote-text">"I'm not sure I see myself here past the summer."</div>
+                </div>
+                <div class="tc-quote">
+                  <div class="tc-quote-eye"><b>Said in 1:1 · 03.27</b> — to her manager</div>
+                  <div class="tc-quote-text">"I don't know what the next thing here is for me."</div>
+                </div>
+                <div class="tc-quote">
+                  <div class="tc-quote-eye"><b>Mood read · 04.21</b> — Wonder synthesis</div>
+                  <div class="tc-quote-text">"The warmth has narrowed first; the engagement followed."</div>
+                </div>
+              </div>
+
+              <div class="voice-note">
+                <div class="voice-note-eye">What we take from this</div>
+                <p class="voice-note-text">The weight has clearly moved to <b>Leaves within 30</b>, and the thing pushing it most is what people heard her say — not what we inferred. <em>The gap between observed and overheard is small here, which is part of why we're confident.</em></p>
+              </div>
+            </div>
+
+            <!-- §III · Branches -->
+            <div class="pond-section">
+              <div class="pond-subhead">
+                <span class="pond-subhead-mark">§ III · Branches</span>
+                <span class="pond-subhead-title">Three futures. <em>most → least likely · width = probability</em></span>
+              </div>
+
+              <div class="branches">
+                <div class="branch b1">
+                  <span class="branch-name">Leaves</span>
+                  <div class="branch-bar"><div class="branch-bar-fill" style="width:48%"></div></div>
+                  <span class="branch-pct">48%</span>
+                  <p class="branch-statement">She works through the summer, then resigns in a structured handoff window, possibly with a same-industry destination already lined up.</p>
+                </div>
+                <div class="branch b2">
+                  <span class="branch-name">Stays</span>
+                  <div class="branch-bar"><div class="branch-bar-fill" style="width:34%"></div></div>
+                  <span class="branch-pct">34%</span>
+                  <p class="branch-statement">An early conversation surfaces what's actually happening. Scope or growth is adjusted. The pattern resolves and the rate-of-change reverses inside six weeks.</p>
+                </div>
+                <div class="branch b3">
+                  <span class="branch-name">Replaced internally</span>
+                  <div class="branch-bar"><div class="branch-bar-fill" style="width:18%"></div></div>
+                  <span class="branch-pct">18%</span>
+                  <p class="branch-statement">She moves laterally inside the company; the client gap is solved by re-staffing the relationship rather than re-recruiting it. The quietest win of the three.</p>
+                </div>
+              </div>
+
+              <div class="voice-note">
+                <div class="voice-note-eye">What we take from this</div>
+                <p class="voice-note-text"><em>Stays is roughly even with Leaves once the conversation happens.</em> The third path — <b>Replaced internally</b> — is where the quietest wins of these conversations tend to land. It's worth holding open.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ════════════ POSITION 04 · PATHWAYS · SUPPORT · ACTIONS ════════════ -->
+          <div class="lift pathways-block">
+
+            <p class="psa-opener">Now let's help you move on this. <em>Here's what we could take on for you, and the team that would be in it with you.</em></p>
+
+            <!-- §I · PATHWAYS -->
+            <div class="psa-subhead">
+              § I · Pathways <em>kinds of help</em>
+            </div>
+            <div class="psa-stack">
+
+              <div class="pcard guidance" style="--i:0">
+                <div>
+                  <div class="pc-eye">
+                    <span class="pc-eye-dot guidance" aria-hidden="true"></span>
+                    <span><b>Guidance</b> · Pathway 01</span>
+                  </div>
+                  <h4 class="pc-title">Think this through with us.</h4>
+                  <p class="pc-body">A live read of Maria's situation with leadership in the room. We'll surface what we've seen, you'll surface what only you can see, and we'll define what good looks like together — without committing to anything yet.</p>
+                </div>
+                <div class="pc-rail">
+                  <div class="pc-meta">
+                    <div class="pc-meta-row"><span class="pc-meta-lbl">Effort</span><span class="pc-meta-val">30 min · with you</span></div>
+                    <div class="pc-meta-row"><span class="pc-meta-lbl">Visibility</span><span class="pc-meta-val">Private · just leadership</span></div>
+                    <div class="pc-meta-row"><span class="pc-meta-lbl">Reversibility</span><span class="pc-meta-val">Full · no commitment yet</span></div>
+                  </div>
+                  <div class="stone-slot">
+                    <button class="stone exploration">Walk us through it<span class="stone-arrow">→</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pcard admin" style="--i:1">
+                <div>
+                  <div class="pc-eye">
+                    <span class="pc-eye-dot admin" aria-hidden="true"></span>
+                    <span><b>Administration</b> · Pathway 02</span>
+                  </div>
+                  <h4 class="pc-title">Have us prepare what's needed.</h4>
+                  <p class="pc-body">A stay-conversation framework, talking points specific to Maria's account and her four-year arc, and the structured questions that surface motive without forcing it. You run the conversation; we ready everything around it.</p>
+                </div>
+                <div class="pc-rail">
+                  <div class="pc-meta">
+                    <div class="pc-meta-row"><span class="pc-meta-lbl">Effort</span><span class="pc-meta-val">~24 hours to prepare</span></div>
+                    <div class="pc-meta-row"><span class="pc-meta-lbl">Visibility</span><span class="pc-meta-val">Internal · materials on file</span></div>
+                    <div class="pc-meta-row"><span class="pc-meta-lbl">Reversibility</span><span class="pc-meta-val">High · use or don't</span></div>
+                  </div>
+                  <div class="stone-slot">
+                    <button class="stone completion">Have us prepare it<span class="stone-arrow">→</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pcard execution" style="--i:2">
+                <div>
+                  <div class="pc-eye">
+                    <span class="pc-eye-dot execution" aria-hidden="true"></span>
+                    <span><b>Execution</b> · Pathway 03</span>
+                  </div>
+                  <h4 class="pc-title">Let us run point with Maria.</h4>
+                  <p class="pc-body">Ashley sets up a confidential conversation with Maria directly — context-loaded, time-bounded, returning a single page of findings. The founder reads what came back; the founder still decides.</p>
+                </div>
+                <div class="pc-rail">
+                  <div class="pc-meta">
+                    <div class="pc-meta-row"><span class="pc-meta-lbl">Effort</span><span class="pc-meta-val">Zero · we run it</span></div>
+                    <div class="pc-meta-row"><span class="pc-meta-lbl">Visibility</span><span class="pc-meta-val">Confidential to Maria</span></div>
+                    <div class="pc-meta-row"><span class="pc-meta-lbl">Reversibility</span><span class="pc-meta-val">Full until conversation begins</span></div>
+                  </div>
+                  <div class="stone-slot">
+                    <button class="stone urgent">Have us run this<span class="stone-arrow">→</span></button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- The seam -->
+            <div class="psa-seam">If you want to know <em>who</em> would be in it with you —</div>
+
+            <!-- §II · SUPPORT -->
+            <div class="psa-subhead">
+              § II · Support <em>your team</em>
+            </div>
+            <div class="psa-stack" style="--stack-base: 720ms">
+
+              <div class="pcard support" style="--i:0">
+                <div class="pc-eye-avatar" aria-hidden="true">AM</div>
+                <div>
+                  <h4 class="pc-name">Ashley Medows</h4>
+                  <div class="pc-role">HR Manager · Your team</div>
+                  <p class="pc-body">She'd be the one to actually run the Maria conversation if you take Pathway 03. <em>She's already the one watching this for you.</em></p>
+                </div>
+                <div class="pc-rail">
+                  <div class="pc-cert-lbl">Certified to handle</div>
+                  <div class="pc-tags">
+                    <span class="pc-tag">Guidance</span>
+                    <span class="pc-tag">Terminations</span>
+                    <span class="pc-tag">Investigations</span>
+                    <span class="pc-tag">Corrective action</span>
+                  </div>
+                  <div class="stone-slot">
+                    <button class="stone exploration">Connect with Ashley<span class="stone-arrow">→</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pcard support" style="--i:1">
+                <div class="pc-eye-avatar" aria-hidden="true">DR</div>
+                <div>
+                  <h4 class="pc-name">David Reyes</h4>
+                  <div class="pc-role">Chief of Staff · Your team</div>
+                  <p class="pc-body">If something is decided about Maria's manager going forward, David is the one who makes sure it actually changes the manager's behavior. <em>The accountability layer.</em></p>
+                </div>
+                <div class="pc-rail">
+                  <div class="pc-cert-lbl">Holds the line on</div>
+                  <div class="pc-tags">
+                    <span class="pc-tag">Manager accountability</span>
+                    <span class="pc-tag">Practice follow-through</span>
+                    <span class="pc-tag">Team alignment</span>
+                  </div>
+                  <div class="stone-slot">
+                    <button class="stone exploration">Loop in David<span class="stone-arrow">→</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pcard support" style="--i:2">
+                <div class="pc-eye-avatar" aria-hidden="true">PK</div>
+                <div>
+                  <h4 class="pc-name">Priya Khatri</h4>
+                  <div class="pc-role">Staff Coordinator · Your team</div>
+                  <p class="pc-body">Priya gets the 1:1 cadence back on the calendar and confirms the small operational pieces are running. <em>Quiet, reliable, almost invisible — which is the point.</em></p>
+                </div>
+                <div class="pc-rail">
+                  <div class="pc-cert-lbl">Coordinates and certifies</div>
+                  <div class="pc-tags">
+                    <span class="pc-tag">Onboarding</span>
+                    <span class="pc-tag">Reviews</span>
+                    <span class="pc-tag">1:1 cadence</span>
+                    <span class="pc-tag">Acknowledgments</span>
+                  </div>
+                  <div class="stone-slot">
+                    <button class="stone exploration">Connect with Priya<span class="stone-arrow">→</span></button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- The "or none" closer -->
+            <p class="psa-closer"><em>Or none.</em> Sitting with this for a few days is also a real choice.</p>
+
+            <!-- §III · ACTIONS -->
+            <div class="psa-actions-divider"></div>
+            <div class="psa-subhead">
+              § III · Actions <em>right now</em>
+            </div>
+            <div class="actions-grid">
+
+              <div class="acard">
+                <div class="ac-eye">
+                  <span class="ac-eye-dot maggie"></span>
+                  <span>Delegate · to a role</span>
+                </div>
+                <div class="ac-title">Ask Karen to schedule a 1:1 with Maria.</div>
+                <p class="ac-body">A normal-feeling reset — not a retention talk. Karen books it, Maria shows up, the regular meetings get going again.</p>
+                <div class="ac-meta">Effort · 1 min &nbsp;·&nbsp; Visibility · Manager only</div>
+                <div class="ac-stone-slot">
+                  <button class="stone exploration">Send to Karen<span class="stone-arrow">→</span></button>
+                </div>
+              </div>
+
+              <div class="acard">
+                <div class="ac-eye">
+                  <span class="ac-eye-dot navy"></span>
+                  <span>Ask perspective · from a role</span>
+                </div>
+                <div class="ac-title">Get Karen's read on Maria.</div>
+                <p class="ac-body">A 24-hour return on what Karen is seeing day-to-day. Closes the gap between Mood data and management eyes.</p>
+                <div class="ac-meta">Effort · 1 min &nbsp;·&nbsp; Returns · ~24 hr</div>
+                <div class="ac-stone-slot">
+                  <button class="stone exploration">Ask Karen<span class="stone-arrow">→</span></button>
+                </div>
+              </div>
+
+              <div class="acard">
+                <div class="ac-eye">
+                  <span class="ac-eye-dot teal"></span>
+                  <span>Delegate execute · for a role to act on</span>
+                </div>
+                <div class="ac-title">Have Karen surface Maria's scope question.</div>
+                <p class="ac-body">A delegated soft probe — Karen asks the scope question without escalating it to retention. Returns with what Maria says without us prompting.</p>
+                <div class="ac-meta">Effort · 1 min &nbsp;·&nbsp; Visibility · Manager only</div>
+                <div class="ac-stone-slot">
+                  <button class="stone exploration">Set up<span class="stone-arrow">→</span></button>
+                </div>
+              </div>
+
+              <div class="acard">
+                <div class="ac-eye">
+                  <span class="ac-eye-dot plum"></span>
+                  <span>Direct · founder-led</span>
+                </div>
+                <div class="ac-title">Schedule a check-in with Maria yourself.</div>
+                <p class="ac-body">A 15-minute coffee, on your calendar, framed as relational not transactional. The move that changes the most when it works.</p>
+                <div class="ac-meta">Effort · 15 min &nbsp;·&nbsp; Visibility · Just you and Maria</div>
+                <div class="ac-stone-slot">
+                  <button class="stone exploration">Add to calendar<span class="stone-arrow">→</span></button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- TIME LENS · preserved · sits before Coda as a horizon control -->
+          <div class="time-lens">
+            <div class="time-lens-eye">Lens<em>shift through time</em></div>
+            <div class="time-lens-strip" role="tablist" aria-label="Time lens">
+              <button class="tf-cell" role="tab" aria-selected="false" type="button">Hindsight</button>
+              <button class="tf-cell active" role="tab" aria-selected="true" type="button">Innersight</button>
+              <button class="tf-cell" role="tab" aria-selected="false" type="button">Foresight</button>
+            </div>
+          </div>
+
+          <!-- ════════════ POSITION 05 · CODA ════════════ -->
+          <div class="coda">
+            <p class="coda-text">You'll know more about Maria than any of this can.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Time lens click toggle
+document.querySelectorAll('.tf-cell').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tf-cell').forEach(x => {
+      x.classList.remove('active');
+      x.setAttribute('aria-selected', 'false');
+    });
+    b.classList.add('active');
+    b.setAttribute('aria-selected', 'true');
+  });
+});
+// Notice sheen settle — drop the gradient text-fill the moment the sheen ends
+(() => {
+  const el = document.querySelector('.notice-statement');
+  if (!el) return;
+  el.addEventListener('animationend', () => el.classList.remove('is-generating'), { once: true });
+})();
+
+/* ────────────────────────────────────────────────────────────
+   PONDER · UNIFIED CONVO ENGINE
+   Response library, keyword matcher, ask-bar handler, streaming.
+   The build script injects RESPONSES per-page (Wonder, Coverage,
+   Assembly). Each entry has keywords + reply_short (+ optional
+   reply_long). Exactly one entry is `primary: true` — that one
+   keeps the full Read below visible. All others fold the Read.
+──────────────────────────────────────────────────────────── */
+(function ponderEngine() {
+
+  // ━━━ RESPONSE LIBRARY (replaced per-page by build script) ━━━
+  const RESPONSES = /*__RESPONSES_INJECT__*/ [
+  {
+    primary: true,
+    keywords: ['quit', 'leave', 'leaving', 'resign', 'resignation', 'turnover', 'depart', 'retain', 'attrition', 'flight risk'],
+    canonical: 'Is anyone on my team about to quit?',
+    reply_short: [
+      {t: "Yes — and "},
+      {t: "Maria", b: true},
+      {t: " is the one. We're catching this early, so an honest conversation will probably "},
+      {t: "fix it before it gets worse", em: true},
+      {t: ". The full read is just below."}
+    ],
+    reply_long: [
+      {t: "Yes — "},
+      {t: "Maria", b: true},
+      {t: " is the one to look at. Three weeks ago her response time on internal threads basically doubled. Two weeks ago she missed a 1:1 for the first time in eighteen months. Last week, she quietly removed the company from her LinkedIn profile. Each one alone is forgivable; together, it's the kind of thing you usually only "},
+      {t: "see clearly after someone has already given notice", em: true},
+      {t: ". Good news — we're catching it early, so a real conversation will probably fix it. The full read is below."}
+    ]
+  },
+  {
+    keywords: ['feeling', 'feel', 'mood', 'morale', 'sentiment', 'vibe', 'atmosphere', 'engagement', 'engaged', 'pulse'],
+    canonical: 'How is the team feeling this week?',
+    reply_short: [
+      {t: "Pretty good, with one rough spot. Engagement is at "},
+      {t: "76%", b: true},
+      {t: " — up two points from last month and the best you've seen since Q4. Engineering is having a great run — best collaboration scores in over a year. Operations is the worry — Karen's team has had too much on their plate, and "},
+      {t: "it's starting to show in how they're answering surveys", em: true},
+      {t: ". Nothing to panic about, just worth knowing."}
+    ]
+  },
+  {
+    keywords: ['hiring', 'hire', 'hired', 'recruit', 'open role', 'open position', 'position', 'vacancy', 'vacant', 'headcount', 'requisition', 'req'],
+    canonical: 'Where are we behind on hiring?',
+    reply_short: [
+      {t: "Two roles are taking too long. The "},
+      {t: "senior accountant role", b: true},
+      {t: " has been open eleven weeks — three weeks longer than you usually take to fill that kind of role. The "},
+      {t: "regional ops lead", b: true},
+      {t: " is at week six and you don't have any second-round candidates yet. Marcus is the one feeling it most — he's been doing the accountant's job on top of his own. "},
+      {t: "Filling one of those takes pressure off everyone else", em: true},
+      {t: "."}
+    ]
+  },
+  {
+    keywords: ['performing', 'performer', 'best', 'top', 'standout', 'strong', 'shine', 'excelling', 'high performer', 'killing it', 'crushing', 'rockstar'],
+    canonical: "Who's been performing best lately?",
+    reply_short: [
+      {t: "Three names. "},
+      {t: "Daniel", b: true},
+      {t: " in Engineering quietly led the migration that closed last week — fifteen weeks of work, no missed deadlines. "},
+      {t: "Priya", b: true},
+      {t: " hit both of her quarterly goals. And "},
+      {t: "Sarah", b: true},
+      {t: " has earned a look at promotion. "},
+      {t: "None of them have asked for recognition", em: true},
+      {t: " — which usually means it's worth giving."}
+    ]
+  },
+  {
+    keywords: ['burnout', 'burned out', 'burnt out', 'exhausted', 'overwhelmed', 'overloaded', 'overload', 'tired', 'fatigue', 'fatigued', 'struggling', 'capacity'],
+    canonical: 'Is anyone burned out?',
+    reply_short: [
+      {t: "Two people to watch. "},
+      {t: "Karen", b: true},
+      {t: " is showing early signs of having too much on her plate — her calendar is 18% more packed, she's slower to respond, and her 1:1s are getting shorter. "},
+      {t: "Marcus", b: true},
+      {t: " has been doing the open accountant's job on top of his own for six weeks. "},
+      {t: "Neither is a crisis yet", em: true},
+      {t: " — both can still be fixed with a real conversation."}
+    ]
+  },
+  {
+    keywords: ['changed', 'change', 'last 30', 'last month', 'last week', 'recent', 'recently', 'shift', 'shifts', 'moved', 'trend', 'past month'],
+    canonical: 'What changed in the last 30 days?',
+    reply_short: [
+      {t: "Three things worth knowing. "},
+      {t: "Engagement crossed back above 75%", b: true},
+      {t: " for the first time since Q4 — the team retreat actually worked. "},
+      {t: "Karen has been skipping some of her usual stuff", b: true},
+      {t: " — more on that if you want it. And the signs around "},
+      {t: "Maria", b: true},
+      {t: " are the kind that get worse if you don't catch them. "},
+      {t: "The first is good news; the third is the one to make time for", em: true},
+      {t: "."}
+    ]
+  },
+  {
+    keywords: ['talk to first', 'who first', 'who should i', 'priority', 'prioritize', 'where to start', 'where do i start', 'who needs'],
+    canonical: 'Who should I talk to first?',
+    reply_short: [
+      {t: "If you have one 30-minute conversation this week, "},
+      {t: "Maria", b: true},
+      {t: " — it'll go best while it's still early. "},
+      {t: "Karen", b: true},
+      {t: " second, but treat it as a workload talk, not a performance one. "},
+      {t: "Daniel", b: true},
+      {t: " third — but only because "},
+      {t: "he's earned a thank-you more than anything else", em: true},
+      {t: "."}
+    ]
+  },
+  {
+    keywords: ['team healthy', 'teams healthy', 'healthiest', 'strongest team', 'best team', 'doing well', 'pod', 'department'],
+    canonical: 'Which teams are healthiest?',
+    reply_short: [
+      {t: "Engineering by a long shot — engaged, meetings running well, two recent wins shipped. Marketing is "},
+      {t: "steady — usually means doing well, not slacking", em: true},
+      {t: ". Operations is the one to watch — and "},
+      {t: "the team is fine, it's Karen's load that needs the fix", em: true},
+      {t: "."}
+    ]
+  }
+];
+
+  const FALLBACK = {
+    reply_short: [
+      {t: "I don't have a specific read on that yet. "},
+      {t: "Try asking about what's on this page", em: true},
+      {t: " — the team, the cadences, the coverage state — and I'll pull what I have."}
+    ]
+  };
+
+  // ━━━ KEYWORD MATCHER ━━━
+  function matchQuestion(text) {
+    const lower = (text || '').toLowerCase().trim();
+    if (!lower) return null;
+    let best = null, bestScore = 0;
+    for (const r of RESPONSES) {
+      let score = 0;
+      for (const k of (r.keywords || [])) {
+        if (lower.includes(k)) {
+          score += k.length;
+          // bonus for word-boundary match (avoids "leaders" matching "lead")
+          const re = new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+          if (re.test(lower)) score += 6;
+        }
+      }
+      if (score > bestScore) { bestScore = score; best = r; }
+    }
+    return bestScore > 0 ? best : null;
+  }
+
+  // ━━━ DOM REFERENCES ━━━
+  const target    = document.getElementById('streamTarget');
+  const cursor    = document.getElementById('streamCursor');
+  const ponderMsg = document.querySelector('.convo-msg-ponder');
+  const convo     = document.querySelector('.convo');
+  const response  = document.querySelector('.response');
+  const restState = document.getElementById('restState');
+  const userText  = document.querySelector('.convo-msg-user .convo-msg-text');
+  const askInput  = document.querySelector('.ask-input');
+  const closeBtn  = document.getElementById('convoClose');
+  const toggleBtn = document.getElementById('demoToggle');
+  if (!target || !cursor) return;
+
+  // ━━━ STREAMING ENGINE ━━━
+  let timer = null;
+  let usingLong = false;
+  let userScrolledAway = false;
+  let activeResponse = RESPONSES.find(r => r.primary) || RESPONSES[0];
+
+  function isFollowing(el, threshold = 60) {
+    return el.scrollHeight - el.scrollTop - el.clientHeight < threshold;
+  }
+  function followToBottom(el) { el.scrollTop = el.scrollHeight; }
+
+  if (convo) {
+    convo.addEventListener('wheel',     () => { if (!isFollowing(convo)) userScrolledAway = true; }, {passive: true});
+    convo.addEventListener('touchmove', () => { if (!isFollowing(convo)) userScrolledAway = true; }, {passive: true});
+    convo.addEventListener('scroll',    () => { if (isFollowing(convo)) userScrolledAway = false; });
+  }
+
+  function play(reply) {
+    if (timer) clearTimeout(timer);
+    target.innerHTML = '';
+    cursor.classList.remove('is-faded');
+    ponderMsg?.classList.remove('is-done');
+    userScrolledAway = false;
+    if (convo) convo.scrollTop = 0;
+
+    let chars = [];
+    (reply || []).forEach(seg => {
+      const text = seg.t || '';
+      for (let i = 0; i < text.length; i++) {
+        chars.push({c: text[i], b: !!seg.b, em: !!seg.em, segStart: i === 0});
+      }
+    });
+
+    let idx = 0, html = '', openTag = null;
+
+    function tick() {
+      if (idx >= chars.length) {
+        timer = setTimeout(() => {
+          cursor.classList.add('is-faded');
+          ponderMsg?.classList.add('is-done');
+        }, 700);
+        return;
+      }
+      const ch = chars[idx];
+      if (ch.segStart) {
+        if (openTag) { html += `</${openTag}>`; openTag = null; }
+        if (ch.b)  { html += '<b>';  openTag = 'b'; }
+        if (ch.em) { html += '<em>'; openTag = 'em'; }
+      }
+      let c = ch.c;
+      if (c === '<') c = '&lt;';
+      else if (c === '>') c = '&gt;';
+      else if (c === '&') c = '&amp;';
+      html += c;
+      target.innerHTML = html + (openTag ? `</${openTag}>` : '');
+      idx++;
+
+      if (convo && !userScrolledAway) followToBottom(convo);
+
+      const ch0 = ch.c;
+      let delay = 22;
+      if (ch0 === ' ') delay = 14;
+      if (ch0 === ',') delay = 110;
+      if (ch0 === '—') delay = 140;
+      if (ch0 === '.') delay = 240;
+      if (ch0 === ';') delay = 180;
+      delay += Math.random() * 18;
+      timer = setTimeout(tick, delay);
+    }
+    tick();
+  }
+
+  // ━━━ ASK A QUESTION (typed or chip-clicked) ━━━
+  function ask(text, opts) {
+    opts = opts || {};
+    const trimmed = (text || '').trim();
+    if (!trimmed) return;
+    const match = matchQuestion(trimmed) || FALLBACK;
+    activeResponse = match;
+
+    // Show the convo state, hide rest state
+    restState?.classList.remove('is-visible');
+    restState?.setAttribute('aria-hidden', 'true');
+    convo?.classList.remove('is-hidden', 'is-closing');
+
+    // Echo what they actually asked (or canonical if it's a chip)
+    if (userText) userText.textContent = opts.useCanonical && match.canonical ? match.canonical : trimmed;
+
+    // Read fold logic — only the primary keeps the Read below
+    if (match.primary) {
+      response?.classList.remove('is-hidden', 'is-closing');
+    } else {
+      response?.classList.add('is-hidden');
+    }
+
+    // Reset the long-toggle on new question
+    usingLong = false;
+    if (toggleBtn) {
+      toggleBtn.textContent = 'replay · long';
+      toggleBtn.style.display = match.reply_long ? '' : 'none';
+    }
+
+    // Stream
+    play(match.reply_short);
+  }
+
+  // ━━━ CLOSE → REST STATE ━━━
+  function closeContext() {
+    convo?.classList.add('is-closing');
+    response?.classList.add('is-closing');
+    setTimeout(() => {
+      convo?.classList.add('is-hidden');
+      response?.classList.add('is-hidden');
+      restState?.classList.add('is-visible');
+      restState?.setAttribute('aria-hidden', 'false');
+      askInput?.focus();
+    }, 320);
+  }
+
+  // ━━━ EVENT WIRING ━━━
+  closeBtn?.addEventListener('click', closeContext);
+
+  document.querySelectorAll('.rest-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      ask(chip.textContent.trim(), {useCanonical: true});
+    });
+  });
+
+  // Ask-bar: Enter submits, Shift+Enter for newline
+  askInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      const v = askInput.value.trim();
+      if (!v) return;
+      askInput.value = '';
+      autoGrowAsk();
+      ask(v);
+    }
+  });
+
+  // Auto-grow the ask textarea up to the CSS max-height
+  function autoGrowAsk() {
+    if (!askInput) return;
+    askInput.style.height = 'auto';
+    askInput.style.height = askInput.scrollHeight + 'px';
+  }
+  askInput?.addEventListener('input', autoGrowAsk);
+
+  // Long-reply demo toggle (only meaningful for primary)
+  toggleBtn?.addEventListener('click', () => {
+    usingLong = !usingLong;
+    toggleBtn.textContent = usingLong ? 'replay · short' : 'replay · long';
+    const reply = (usingLong && activeResponse.reply_long)
+      ? activeResponse.reply_long
+      : activeResponse.reply_short;
+    play(reply);
+  });
+
+  // Initial run — primary question is pre-asked
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const primary = RESPONSES.find(r => r.primary) || RESPONSES[0];
+      activeResponse = primary;
+      play(primary.reply_short);
+    }, 900);
+  });
+
+})();
+</script>
+
+</body>
+</html>
